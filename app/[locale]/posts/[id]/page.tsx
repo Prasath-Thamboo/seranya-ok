@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
+import { localizedAlternates, localizedPath } from "@/lib/i18n/metadata";
 import { fetchPostById } from "@/lib/queries/PostQueries";
 import PostDetailClient from "./PostDetailClient";
 
@@ -20,21 +22,23 @@ export async function generateMetadata({
   params: { id: string; locale: string };
 }): Promise<Metadata> {
   const post = await getPost(params.id, params.locale);
+  const t = await getTranslations({ locale: params.locale, namespace: "pageMeta" });
 
   if (!post) {
     return {
-      title: "Article introuvable",
-      description: "Cet article n'existe pas ou a été supprimé.",
+      title: t("postNotFound.title"),
+      description: t("postNotFound.description"),
     };
   }
 
-  const description = stripHtml(post.intro).slice(0, 160) || `Découvrez "${post.title}" sur Seranya.`;
+  const description =
+    stripHtml(post.intro).slice(0, 160) || t("fallback.post", { title: post.title });
   const image = post.headerImage || post.profileImage;
 
   return {
     title: post.title,
     description,
-    alternates: { canonical: `/posts/${post.id}` },
+    alternates: localizedAlternates(params.locale, `/posts/${post.id}`),
     openGraph: {
       title: post.title,
       description,
@@ -68,7 +72,7 @@ export default async function Page({
         image: post.headerImage ? [post.headerImage] : undefined,
         datePublished: new Date(post.createdAt).toISOString(),
         dateModified: new Date(post.updatedAt).toISOString(),
-        mainEntityOfPage: `${siteUrl}/posts/${post.id}`,
+        mainEntityOfPage: `${siteUrl}${localizedPath(params.locale, `/posts/${post.id}`)}`,
       }
     : null;
 

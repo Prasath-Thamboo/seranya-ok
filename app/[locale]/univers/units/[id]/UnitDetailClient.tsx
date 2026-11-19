@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState, useContext } from "react";
 import { useParams } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { fetchUnitById } from "@/lib/queries/UnitQueries";
 import { UnitModel } from "@/lib/models/UnitModels";
 import Masonry from "react-masonry-css";
@@ -24,6 +25,7 @@ interface ClassModel {
 }
 
 const UnitDetailPage = () => {
+  const t = useTranslations("entityDetail");
   const params = useParams();
   const id = params?.id ? (Array.isArray(params.id) ? params.id[0] : params.id) : null;
 
@@ -93,9 +95,9 @@ const UnitDetailPage = () => {
   const accent = color && color.startsWith("#") ? color : "var(--accent)";
 
   const SECTIONS = [
-    { key: "biographie", label: "Biographie", icon: <LuBookOpen className="h-5 w-5" /> },
-    { key: "nouvelles", label: "Nouvelles", icon: <LuNewspaper className="h-5 w-5" /> },
-    { key: "galerie", label: "Galerie", icon: <LuImage className="h-5 w-5" /> },
+    { key: "biographie", label: t("biography"), icon: <LuBookOpen className="h-5 w-5" /> },
+    { key: "nouvelles", label: t("news"), icon: <LuNewspaper className="h-5 w-5" /> },
+    { key: "galerie", label: t("gallery"), icon: <LuImage className="h-5 w-5" /> },
   ];
 
   return (
@@ -249,13 +251,13 @@ const UnitDetailPage = () => {
         <div className={`mt-10 lg:mt-0 lg:w-3/4 transition-opacity duration-500 ${showContent ? "opacity-100" : "opacity-0"}`}>
           {activeSection === "biographie" && (
             <section className="mx-auto max-w-3xl">
-              <h2 className="mb-8 font-serif text-3xl font-medium text-ink">Biographie</h2>
+              <h2 className="mb-8 font-serif text-3xl font-medium text-ink">{t("biography")}</h2>
               {loadingUnit ? (
                 <Skeleton active paragraph={{ rows: 6 }} />
               ) : (
                 <div
                   className="text-lg leading-relaxed text-ink-soft first-letter:float-left first-letter:mr-3 first-letter:font-serif first-letter:text-7xl first-letter:font-medium first-letter:text-ink [&_p]:mb-4"
-                  dangerouslySetInnerHTML={{ __html: unit?.bio || "<p>Aucune biographie disponible.</p>" }}
+                  dangerouslySetInnerHTML={{ __html: unit?.bio || `<p>${t("noBiography")}</p>` }}
                 />
               )}
             </section>
@@ -263,7 +265,7 @@ const UnitDetailPage = () => {
 
           {activeSection === "galerie" && (
             <section className="mx-auto max-w-3xl">
-              <h2 className="mb-8 font-serif text-3xl font-medium text-ink">Galerie</h2>
+              <h2 className="mb-8 font-serif text-3xl font-medium text-ink">{t("gallery")}</h2>
               <Masonry breakpointCols={{ default: 3, 1100: 2, 700: 1 }} className="-ml-4 flex w-auto" columnClassName="pl-4">
                 {unit?.gallery && unit.gallery.length > 0 ? (
                   unit.gallery.map((imgUrl, index) => (
@@ -287,12 +289,12 @@ const UnitDetailPage = () => {
 
           {activeSection === "nouvelles" && (
             <section className="mx-auto max-w-3xl">
-              <h2 className="mb-8 font-serif text-3xl font-medium text-ink">Nouvelles</h2>
+              <h2 className="mb-8 font-serif text-3xl font-medium text-ink">{t("news")}</h2>
               {loadingUser || loadingUnit ? (
                 <Skeleton active paragraph={{ rows: 4 }} />
               ) : !isSubscribed ? (
                 <div className="relative min-h-[320px] rounded-2xl border border-line bg-sunken">
-                  <SubscriptionLock message="Les nouvelles sont réservées aux abonnés" minHeight={320} />
+                  <SubscriptionLock message={t("newsLocked")} minHeight={320} />
                 </div>
               ) : unit?.story ? (
                 <div
@@ -300,7 +302,7 @@ const UnitDetailPage = () => {
                   dangerouslySetInnerHTML={{ __html: unit.story }}
                 />
               ) : (
-                <p className="text-ink-muted">Pas de nouvelles pour le moment.</p>
+                <p className="text-ink-muted">{t("noNews")}</p>
               )}
             </section>
           )}

@@ -1,9 +1,11 @@
 "use client";
 
-import Link from "next/link";
+import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 import { LuXCircle } from "react-icons/lu";
 
 export default function CancelClient() {
+  const t = useTranslations("subscriptionResult.cancel");
   return (
     <main className="flex min-h-screen items-center justify-center bg-page px-6 font-sans text-ink">
       <div className="w-full max-w-md text-center">
@@ -11,18 +13,17 @@ export default function CancelClient() {
           <LuXCircle className="h-8 w-8" />
         </span>
 
-        <h1 className="mb-4 font-serif text-3xl font-medium text-ink md:text-4xl">Paiement annulé</h1>
+        <h1 className="mb-4 font-serif text-3xl font-medium text-ink md:text-4xl">{t("title")}</h1>
 
         <p className="mb-10 leading-relaxed text-ink-soft">
-          Vous n&apos;avez pas été débité. Vous pouvez réessayer à tout moment depuis la page
-          d&apos;abonnement.
+          {t("text")}
         </p>
 
         <Link
           href="/subscription"
           className="inline-flex items-center justify-center gap-2 rounded-full border border-accent/50 px-8 py-3 text-sm font-sans text-accent transition-all duration-200 hover:bg-accent-soft"
         >
-          Retour aux plans
+          {t("back")}
         </Link>
       </div>
     </main>

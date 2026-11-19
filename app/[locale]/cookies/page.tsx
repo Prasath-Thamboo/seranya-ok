@@ -1,12 +1,18 @@
 import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/i18n/metadata";
 import CookiesClient from "./CookiesClient";
 
-export const metadata: Metadata = {
-  title: "Politique de Cookies",
-  description:
-    "Politique de cookies de Seranya : liste des cookies utilisés, finalités, durées de conservation et gestion du consentement.",
-  alternates: { canonical: "/cookies" },
-};
+export function generateMetadata({
+  params,
+}: {
+  params: { locale: string };
+}): Promise<Metadata> {
+  return buildPageMetadata({
+    locale: params.locale,
+    key: "cookies",
+    path: "/cookies",
+  });
+}
 
 export default function Page() {
   return <CookiesClient />;

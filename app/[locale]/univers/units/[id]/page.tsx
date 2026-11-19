@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
+import { localizedAlternates, localizedPath } from "@/lib/i18n/metadata";
 import { fetchUnitById } from "@/lib/queries/UnitQueries";
 import { getImageUrl } from "@/utils/image";
 import UnitDetailClient from "./UnitDetailClient";
@@ -16,25 +18,26 @@ async function getUnit(id: string) {
 export async function generateMetadata({
   params,
 }: {
-  params: { id: string };
+  params: { id: string; locale: string };
 }): Promise<Metadata> {
   const unit = await getUnit(params.id);
+  const t = await getTranslations({ locale: params.locale, namespace: "pageMeta" });
 
   if (!unit) {
     return {
-      title: "Entité introuvable",
-      description: "Cette entité n'existe pas ou a été supprimée.",
+      title: t("unitNotFound.title"),
+      description: t("unitNotFound.description"),
     };
   }
 
   const description =
-    (unit.subtitle || unit.intro || `Découvrez ${unit.title} dans l'univers Seranya.`).slice(0, 160);
+    (unit.subtitle || unit.intro || t("fallback.entity", { title: unit.title })).slice(0, 160);
   const image = getImageUrl(unit.headerImage || unit.profileImage);
 
   return {
     title: unit.title,
     description,
-    alternates: { canonical: `/univers/units/${unit.id}` },
+    alternates: localizedAlternates(params.locale, `/univers/units/${unit.id}`),
     openGraph: {
       title: unit.title,
       description,
@@ -50,7 +53,7 @@ export async function generateMetadata({
   };
 }
 
-export default async function Page({ params }: { params: { id: string } }) {
+export default async function Page({ params }: { params: { id: string; locale: string } }) {
   const unit = await getUnit(params.id);
 
   const jsonLd = unit
@@ -58,8 +61,8 @@ export default async function Page({ params }: { params: { id: string } }) {
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Univers", item: `${siteUrl}/univers` },
-          { "@type": "ListItem", position: 2, name: unit.title, item: `${siteUrl}/univers/units/${unit.id}` },
+          { "@type": "ListItem", position: 1, name: "Univers", item: `${siteUrl}${localizedPath(params.locale, "/univers")}` },
+          { "@type": "ListItem", position: 2, name: unit.title, item: `${siteUrl}${localizedPath(params.locale, `/univers/units/${unit.id}`)}` },
         ],
       }
     : null;

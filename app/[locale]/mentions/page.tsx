@@ -1,11 +1,18 @@
 import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/i18n/metadata";
 import MentionsClient from "./MentionsClient";
 
-export const metadata: Metadata = {
-  title: "Mentions Légales",
-  description: "Mentions légales du site Seranya : éditeur, hébergement, propriété intellectuelle et contact.",
-  alternates: { canonical: "/mentions" },
-};
+export function generateMetadata({
+  params,
+}: {
+  params: { locale: string };
+}): Promise<Metadata> {
+  return buildPageMetadata({
+    locale: params.locale,
+    key: "mentions",
+    path: "/mentions",
+  });
+}
 
 export default function Page() {
   return <MentionsClient />;

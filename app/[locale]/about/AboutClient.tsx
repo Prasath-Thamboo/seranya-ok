@@ -2,7 +2,8 @@
 
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 import { motion } from "framer-motion";
 import { LuLeaf, LuHeart, LuBookOpen, LuUsers } from "react-icons/lu";
 import { getAccessToken } from "@/lib/queries/AuthQueries";
@@ -21,33 +22,14 @@ const fadeInUp = {
 const stagger = { visible: { transition: { staggerChildren: 0.15 } } };
 
 const values = [
-  {
-    icon: <LuLeaf className="h-7 w-7 text-accent" />,
-    title: "Sérénité",
-    description:
-      "Chaque pratique est une invitation à ralentir, à respirer et à renouer avec le moment présent.",
-  },
-  {
-    icon: <LuHeart className="h-7 w-7 text-accent" />,
-    title: "Bienveillance",
-    description:
-      "Une communauté fondée sur la compassion, le respect et l'accueil de chacun, quel que soit son niveau.",
-  },
-  {
-    icon: <LuBookOpen className="h-7 w-7 text-accent" />,
-    title: "Connaissance",
-    description:
-      "Articles, guides et tutoriels issus des traditions du yoga et de la méditation bouddhiste.",
-  },
-  {
-    icon: <LuUsers className="h-7 w-7 text-accent" />,
-    title: "Communauté",
-    description:
-      "Un espace partagé pour progresser ensemble, s'inspirer mutuellement et grandir sur le chemin intérieur.",
-  },
-];
+  { key: "serenity", icon: <LuLeaf className="h-7 w-7 text-accent" /> },
+  { key: "kindness", icon: <LuHeart className="h-7 w-7 text-accent" /> },
+  { key: "knowledge", icon: <LuBookOpen className="h-7 w-7 text-accent" /> },
+  { key: "community", icon: <LuUsers className="h-7 w-7 text-accent" /> },
+] as const;
 
 export default function AboutPage() {
+  const t = useTranslations("about");
   const [backgroundImage, setBackgroundImage] = useState<string>("");
   const [isLoggedIn, setIsLoggedIn] = useState(false);
 
@@ -85,12 +67,11 @@ export default function AboutPage() {
               className="mx-auto mb-8 drop-shadow"
             />
             <h1 className="mb-6 font-serif text-5xl font-medium text-ink lg:text-6xl">
-              À propos
+              {t("title")}
             </h1>
             <div className="mx-auto mb-8 h-px w-20 bg-ink/30" />
             <p className="mx-auto max-w-2xl text-xl leading-relaxed text-ink">
-              Seranya est un espace de paix numérique dédié au yoga, à la méditation et à la
-              philosophie bouddhiste — pour ceux qui cherchent à cultiver leur équilibre intérieur.
+              {t("intro")}
             </p>
           </motion.div>
         </section>
@@ -104,21 +85,14 @@ export default function AboutPage() {
           viewport={{ once: true }}
         >
           <div className="rounded-3xl border border-line bg-raised p-8 shadow-sm md:p-12">
-            <h2 className="mb-6 font-serif text-3xl font-medium text-accent">Notre histoire</h2>
+            <h2 className="mb-6 font-serif text-3xl font-medium text-accent">{t("story.title")}</h2>
             <div className="space-y-4 text-lg leading-relaxed text-ink-soft">
+              <p>{t("story.p1")}</p>
+              <p>{t("story.p2")}</p>
               <p>
-                Seranya est née d&apos;une passion pour les pratiques contemplatives et d&apos;un désir
-                de les rendre accessibles à tous. Ce projet réunit des ressources soigneusement
-                sélectionnées autour du yoga et de la méditation, dans un esprit de partage authentique.
-              </p>
-              <p>
-                Que vous soyez débutant ou pratiquant confirmé, vous trouverez ici des articles, des
-                guides et des tutoriels pour nourrir votre pratique au quotidien — à votre rythme, en
-                toute simplicité.
-              </p>
-              <p>
-                Le nom <strong className="text-ink">Seranya</strong> évoque la sérénité et
-                l&apos;éveil : un rappel constant que le voyage intérieur commence par un seul souffle conscient.
+                {t.rich("story.p3", {
+                  strong: (chunks) => <strong className="text-ink">{chunks}</strong>,
+                })}
               </p>
             </div>
           </div>
@@ -133,21 +107,21 @@ export default function AboutPage() {
           viewport={{ once: true }}
         >
           <motion.h2 variants={fadeInUp} className="mb-12 text-center font-serif text-3xl font-medium text-ink">
-            Nos valeurs
+            {t("values.title")}
           </motion.h2>
 
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
             {values.map((value) => (
               <motion.div
-                key={value.title}
+                key={value.key}
                 variants={fadeInUp}
                 className="rounded-2xl border border-line bg-raised p-6 shadow-sm transition-all duration-300 ease-calm hover:-translate-y-0.5 hover:shadow-md"
               >
                 <div className="mb-3 flex items-center gap-3">
                   {value.icon}
-                  <h3 className="font-serif text-lg font-medium text-ink">{value.title}</h3>
+                  <h3 className="font-serif text-lg font-medium text-ink">{t(`values.${value.key}.title`)}</h3>
                 </div>
-                <p className="text-sm leading-relaxed text-ink-soft">{value.description}</p>
+                <p className="text-sm leading-relaxed text-ink-soft">{t(`values.${value.key}.description`)}</p>
               </motion.div>
             ))}
           </div>
@@ -162,9 +136,9 @@ export default function AboutPage() {
           viewport={{ once: true }}
         >
           <div className="mx-auto max-w-xl">
-            <h2 className="mb-4 font-serif text-3xl font-medium text-ink">Rejoignez-nous</h2>
+            <h2 className="mb-4 font-serif text-3xl font-medium text-ink">{t("cta.title")}</h2>
             <p className="mb-8 leading-relaxed text-ink-soft">
-              Explorez nos articles, partagez vos expériences et avancez sur votre chemin avec nous.
+              {t("cta.text")}
             </p>
             <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
               {!isLoggedIn && (
@@ -172,14 +146,14 @@ export default function AboutPage() {
                   href="/auth/register"
                   className="rounded-full bg-accent px-8 py-3 text-sm font-sans text-ink-invert shadow-md transition-all duration-300 ease-calm hover:-translate-y-0.5 hover:bg-accent-hover"
                 >
-                  Créer un compte
+                  {t("cta.register")}
                 </Link>
               )}
               <Link
                 href="/contact"
                 className="rounded-full border border-line-strong px-8 py-3 text-sm font-sans text-ink transition-all duration-200 hover:border-accent hover:text-accent"
               >
-                Nous contacter
+                {t("cta.contact")}
               </Link>
             </div>
           </div>

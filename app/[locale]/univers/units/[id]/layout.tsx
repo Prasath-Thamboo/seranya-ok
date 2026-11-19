@@ -4,10 +4,11 @@ import FooterSetter from "@/components/FooterSetter"; // Importez FooterSetter
 import { fetchUnitById } from "@/lib/queries/UnitQueries";
 import { UnitModel } from "@/lib/models/UnitModels";
 import React from "react";
+import { getTranslations } from "next-intl/server";
 
 interface UnitsLayoutProps {
   children: React.ReactNode;
-  params: { id: string };
+  params: { id: string; locale: string };
 }
 
 const UnitsLayout = async ({ children, params }: UnitsLayoutProps) => {
@@ -15,7 +16,8 @@ const UnitsLayout = async ({ children, params }: UnitsLayoutProps) => {
   const unit: UnitModel | null = await fetchUnitById(id);
 
   if (!unit) {
-    return <div>Unité non trouvée</div>;
+    const t = await getTranslations({ locale: params.locale, namespace: "entityDetail" });
+    return <div>{t("notFound")}</div>;
   }
 
   return (

@@ -1,12 +1,18 @@
 import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/i18n/metadata";
 import ContactClient from "./ContactClient";
 
-export const metadata: Metadata = {
-  title: "Contact",
-  description:
-    "Un problème technique, une question sur l'univers Seranya, ou une idée à partager ? Contactez-nous.",
-  alternates: { canonical: "/contact" },
-};
+export function generateMetadata({
+  params,
+}: {
+  params: { locale: string };
+}): Promise<Metadata> {
+  return buildPageMetadata({
+    locale: params.locale,
+    key: "contact",
+    path: "/contact",
+  });
+}
 
 export default function Page() {
   return <ContactClient />;

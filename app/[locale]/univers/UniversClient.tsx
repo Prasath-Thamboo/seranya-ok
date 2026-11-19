@@ -1,8 +1,8 @@
 "use client";
 
 import React, { useEffect, useState, useMemo } from "react";
-import { useLocale } from "next-intl";
-import Link from "next/link";
+import { useLocale, useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { LuSearch, LuPlay, LuBookOpen, LuNewspaper, LuLayers } from "react-icons/lu";
@@ -30,11 +30,11 @@ const getYouTubeThumbnail = (url: string) => {
   return match ? `https://img.youtube.com/vi/${match[1]}/hqdefault.jpg` : null;
 };
 
-const FILTERS: { key: ContentType; label: string; icon: React.ReactNode }[] = [
-  { key: "all", label: "Tout", icon: <LuLayers className="h-4 w-4" /> },
-  { key: "posts", label: "Articles", icon: <LuNewspaper className="h-4 w-4" /> },
-  { key: "tutorials", label: "Tutoriels", icon: <LuPlay className="h-4 w-4" /> },
-  { key: "definitions", label: "Définitions", icon: <LuBookOpen className="h-4 w-4" /> },
+const FILTERS: { key: ContentType; icon: React.ReactNode }[] = [
+  { key: "all", icon: <LuLayers className="h-4 w-4" /> },
+  { key: "posts", icon: <LuNewspaper className="h-4 w-4" /> },
+  { key: "tutorials", icon: <LuPlay className="h-4 w-4" /> },
+  { key: "definitions", icon: <LuBookOpen className="h-4 w-4" /> },
 ];
 
 const fadeUp = {
@@ -47,6 +47,7 @@ const CARD =
 
 /* ── Cards ── */
 function PostCard({ post }: { post: PostModel }) {
+  const locale = useLocale();
   return (
     <Link href={`/posts/${post.id}`}>
       <motion.div variants={fadeUp} className={CARD}>
@@ -74,7 +75,7 @@ function PostCard({ post }: { post: PostModel }) {
           </h3>
           <p className="flex-grow text-sm leading-relaxed text-ink-soft line-clamp-3">{post.intro}</p>
           <p className="mt-3 text-xs text-ink-muted">
-            {new Date(post.createdAt).toLocaleDateString("fr-FR")}
+            {new Date(post.createdAt).toLocaleDateString(locale)}
           </p>
         </div>
       </motion.div>
@@ -83,6 +84,8 @@ function PostCard({ post }: { post: PostModel }) {
 }
 
 function TutorialCard({ tutorial, hasFullAccess }: { tutorial: TutorialModel; hasFullAccess: boolean }) {
+  const locale = useLocale();
+  const t = useTranslations("univers");
   const thumb = tutorial.thumbnailUrl ?? (tutorial.videoUrl ? getYouTubeThumbnail(tutorial.videoUrl) : null);
 
   const inner = (
@@ -108,12 +111,12 @@ function TutorialCard({ tutorial, hasFullAccess }: { tutorial: TutorialModel; ha
             </div>
           </div>
         ) : (
-          <SubscriptionLock message="Vidéo réservée aux abonnés" minHeight={0} className="rounded-none" />
+          <SubscriptionLock message={t("videoLocked")} minHeight={0} className="rounded-none" />
         )}
       </div>
       <div className="flex flex-1 flex-col p-5">
         <span className="mb-2 self-start rounded-full bg-warm-soft px-2.5 py-0.5 text-xs font-sans uppercase tracking-[0.14em] text-warm">
-          Tutoriel
+          {t("tutorialBadge")}
         </span>
         <h3 className="mb-2 font-serif text-lg font-medium text-ink transition-colors group-hover:text-accent line-clamp-2">
           {tutorial.title}
@@ -122,7 +125,7 @@ function TutorialCard({ tutorial, hasFullAccess }: { tutorial: TutorialModel; ha
           <p className="flex-grow text-sm leading-relaxed text-ink-soft line-clamp-3">{tutorial.description}</p>
         )}
         <p className="mt-3 text-xs text-ink-muted">
-          {new Date(tutorial.createdAt).toLocaleDateString("fr-FR")}
+          {new Date(tutorial.createdAt).toLocaleDateString(locale)}
         </p>
       </div>
     </motion.div>
@@ -138,6 +141,8 @@ function TutorialCard({ tutorial, hasFullAccess }: { tutorial: TutorialModel; ha
 }
 
 function DefinitionCard({ def }: { def: DefinitionModel }) {
+  const locale = useLocale();
+  const t = useTranslations("univers");
   return (
     <motion.div variants={fadeUp} className={CARD}>
       <div className="relative flex h-20 items-center bg-accent-soft px-5">
@@ -145,14 +150,14 @@ function DefinitionCard({ def }: { def: DefinitionModel }) {
           {def.term[0]?.toUpperCase()}
         </span>
         <span className="absolute right-3 top-3 rounded-full bg-raised px-2.5 py-0.5 text-xs font-sans uppercase tracking-[0.14em] text-accent">
-          {def.category || "Définition"}
+          {def.category || t("definitionBadge")}
         </span>
       </div>
       <div className="flex flex-1 flex-col p-5">
         <h3 className="mb-2 font-serif text-lg font-medium text-ink">{def.term}</h3>
         <p className="flex-grow text-sm leading-relaxed text-ink-soft line-clamp-4">{def.definition}</p>
         <p className="mt-3 text-xs text-ink-muted">
-          {new Date(def.createdAt).toLocaleDateString("fr-FR")}
+          {new Date(def.createdAt).toLocaleDateString(locale)}
         </p>
       </div>
     </motion.div>
@@ -162,6 +167,7 @@ function DefinitionCard({ def }: { def: DefinitionModel }) {
 /* ── Page ── */
 export default function UniversPage() {
   const locale = useLocale();
+  const t = useTranslations("univers");
   const [backgroundImage, setBackgroundImage] = useState("");
   const [posts, setPosts] = useState<PostModel[]>([]);
   const [tutorials, setTutorials] = useState<TutorialModel[]>([]);
@@ -249,13 +255,13 @@ export default function UniversPage() {
         <section className="flex min-h-[46vh] flex-col items-center justify-center px-6 pb-14 pt-36 text-center">
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}>
             <span className="mb-5 inline-block rounded-full border border-white/40 bg-white/10 px-4 py-1.5 text-xs font-sans uppercase tracking-[0.2em] text-white backdrop-blur-sm">
-              Tout le contenu Seranya
+              {t("badge")}
             </span>
             <h1 className="mb-4 font-serif text-5xl font-medium leading-tight text-white md:text-6xl text-shadow-sm">
-              L&apos;Univers
+              {t("title")}
             </h1>
             <p className="mx-auto max-w-xl text-lg leading-relaxed text-white/90 text-shadow-sm">
-              Articles, tutoriels vidéo et définitions — toute la connaissance Seranya réunie en un seul endroit.
+              {t("subtitle")}
             </p>
           </motion.div>
         </section>
@@ -275,7 +281,7 @@ export default function UniversPage() {
                   }`}
                 >
                   {f.icon}
-                  {f.label}
+                  {t(`filters.${f.key}`)}
                   <span className={`rounded-full px-1.5 py-0.5 text-xs ${
                     activeFilter === f.key ? "bg-white/25" : "bg-sunken text-ink-muted"
                   }`}>
@@ -290,7 +296,7 @@ export default function UniversPage() {
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="Rechercher…"
+                placeholder={t("searchPlaceholder")}
                 className="h-10 w-full rounded-full border border-line bg-raised pl-9 pr-4 text-sm text-ink placeholder-ink-muted transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/25"
               />
               <LuSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-ink-muted" />
@@ -302,7 +308,7 @@ export default function UniversPage() {
         <section className="mx-auto max-w-6xl px-6 py-14">
           {items.length === 0 ? (
             <div className="py-20 text-center">
-              <p className="font-sans text-lg text-ink-muted">Aucun contenu trouvé.</p>
+              <p className="font-sans text-lg text-ink-muted">{t("empty")}</p>
             </div>
           ) : (
             <motion.div

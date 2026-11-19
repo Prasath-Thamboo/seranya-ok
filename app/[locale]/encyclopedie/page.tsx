@@ -1,12 +1,18 @@
 import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/i18n/metadata";
 import EncyclopedieClient from "./EncyclopedieClient";
 
-export const metadata: Metadata = {
-  title: "Encyclopédie",
-  description:
-    "Retrouvez les définitions essentielles du yoga et de la philosophie bouddhiste sur Seranya.",
-  alternates: { canonical: "/encyclopedie" },
-};
+export function generateMetadata({
+  params,
+}: {
+  params: { locale: string };
+}): Promise<Metadata> {
+  return buildPageMetadata({
+    locale: params.locale,
+    key: "encyclopedie",
+    path: "/encyclopedie",
+  });
+}
 
 export default function Page() {
   return <EncyclopedieClient />;

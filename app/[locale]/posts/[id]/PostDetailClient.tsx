@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { fetchPostById, fetchPosts } from "@/lib/queries/PostQueries";
 import { fetchCurrentUser, getAccessToken } from "@/lib/queries/AuthQueries";
 import { PostModel } from "@/lib/models/PostModels";
@@ -11,12 +11,13 @@ import Badge from "@/components/Badge";
 import CommentSection from "@/components/CommentSection";
 import SubscriptionLock from "@/components/SubscriptionLock";
 import Masonry from "react-masonry-css";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import Image from "next/image";
 
 const PostDetailPage = () => {
   const params = useParams();
   const locale = useLocale();
+  const t = useTranslations("postDetail");
   const id = params?.id ? (Array.isArray(params.id) ? params.id[0] : params.id) : null;
 
   const [post, setPost] = useState<PostModel | null>(null);
@@ -80,9 +81,9 @@ const PostDetailPage = () => {
   if (!loadingPost && notFound) {
     return (
       <div className="flex min-h-screen flex-col items-center justify-center bg-page px-4 text-center font-sans text-ink">
-        <p className="mb-4 font-serif text-2xl">Contenu non disponible.</p>
+        <p className="mb-4 font-serif text-2xl">{t("notFound")}</p>
         <Link href="/posts" className="text-accent underline transition-colors hover:text-accent-hover">
-          Retour aux articles
+          {t("backToPosts")}
         </Link>
       </div>
     );
@@ -119,7 +120,7 @@ const PostDetailPage = () => {
             </div>
 
             <div className="rounded-2xl border border-line bg-raised p-6 shadow-sm">
-              <h2 className="mb-4 font-serif text-lg font-medium text-ink">Articles similaires</h2>
+              <h2 className="mb-4 font-serif text-lg font-medium text-ink">{t("related")}</h2>
               {loadingRelatedPosts ? (
                 <Skeleton active paragraph={{ rows: 3 }} />
               ) : relatedPosts.length > 0 ? (
@@ -136,7 +137,7 @@ const PostDetailPage = () => {
                   ))}
                 </ul>
               ) : (
-                <p className="text-sm italic text-ink-muted">Aucun article similaire.</p>
+                <p className="text-sm italic text-ink-muted">{t("noRelated")}</p>
               )}
             </div>
           </aside>
@@ -154,7 +155,7 @@ const PostDetailPage = () => {
                   <div className="mt-3 flex justify-center gap-2 lg:justify-start">
                     <Badge role={post?.type || "DEFAULT"} />
                     {isPrivileged && post?.publishedAt && new Date(post.publishedAt) > new Date() && (
-                      <Badge type={`Prévu le ${new Date(post.publishedAt).toLocaleDateString("fr-FR")}`} />
+                      <Badge type={t("scheduled", { date: new Date(post.publishedAt).toLocaleDateString(locale) })} />
                     )}
                   </div>
                   {post?.subtitle && (
@@ -167,20 +168,20 @@ const PostDetailPage = () => {
                 ) : hasFullAccess ? (
                   <div
                     className="text-base leading-relaxed text-ink-soft [&_a]:text-accent [&_h2]:mt-8 [&_h2]:font-serif [&_h2]:text-ink [&_h3]:mt-6 [&_h3]:font-serif [&_h3]:text-ink [&_p]:mb-4"
-                    dangerouslySetInnerHTML={{ __html: post?.content || "Contenu non disponible." }}
+                    dangerouslySetInnerHTML={{ __html: post?.content || t("notFound") }}
                   />
                 ) : (
                   <div className="relative min-h-[300px]">
                     {post?.intro && (
                       <p className="select-none text-ink-soft blur-[2px]">{post.intro}</p>
                     )}
-                    <SubscriptionLock message="L'article complet est réservé aux abonnés" />
+                    <SubscriptionLock message={t("locked")} />
                   </div>
                 )}
 
                 {post?.gallery && post.gallery.length > 0 && (
                   <div className="mt-12">
-                    <h2 className="mb-8 font-serif text-2xl font-medium text-ink">Galerie</h2>
+                    <h2 className="mb-8 font-serif text-2xl font-medium text-ink">{t("gallery")}</h2>
                     <Masonry
                       breakpointCols={{ default: 3, 1100: 2, 700: 1 }}
                       className="-ml-4 flex w-auto"
@@ -190,7 +191,7 @@ const PostDetailPage = () => {
                         <div key={index} className="relative mb-4">
                           <AntImage
                             src={imgUrl}
-                            alt={`${post.title} — image ${index + 1}`}
+                            alt={t("galleryAlt", { title: post.title, index: index + 1 })}
                             className="w-full rounded-xl shadow-sm transition-transform duration-300 hover:scale-[1.02]"
                             style={{ objectFit: "cover", aspectRatio: "16/9" }}
                           />

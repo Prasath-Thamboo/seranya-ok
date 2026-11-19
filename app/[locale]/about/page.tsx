@@ -1,12 +1,18 @@
 import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/i18n/metadata";
 import AboutClient from "./AboutClient";
 
-export const metadata: Metadata = {
-  title: "À propos",
-  description:
-    "Seranya est un espace de paix numérique dédié au yoga, à la méditation et à la philosophie bouddhiste.",
-  alternates: { canonical: "/about" },
-};
+export function generateMetadata({
+  params,
+}: {
+  params: { locale: string };
+}): Promise<Metadata> {
+  return buildPageMetadata({
+    locale: params.locale,
+    key: "about",
+    path: "/about",
+  });
+}
 
 export default function Page() {
   return <AboutClient />;

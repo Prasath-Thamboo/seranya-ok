@@ -1,12 +1,18 @@
 import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/i18n/metadata";
 import PostsClient from "./PostsClient";
 
-export const metadata: Metadata = {
-  title: "Articles",
-  description:
-    "Exploration de l'univers Seranya : tous nos articles sur le yoga, la méditation et la philosophie bouddhiste.",
-  alternates: { canonical: "/posts" },
-};
+export function generateMetadata({
+  params,
+}: {
+  params: { locale: string };
+}): Promise<Metadata> {
+  return buildPageMetadata({
+    locale: params.locale,
+    key: "posts",
+    path: "/posts",
+  });
+}
 
 export default function Page() {
   return <PostsClient />;

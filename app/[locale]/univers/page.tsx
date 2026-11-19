@@ -1,12 +1,18 @@
 import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/i18n/metadata";
 import UniversClient from "./UniversClient";
 
-export const metadata: Metadata = {
-  title: "L'Univers",
-  description:
-    "Articles, tutoriels vidéo et définitions — toute la connaissance Seranya réunie en un seul endroit.",
-  alternates: { canonical: "/univers" },
-};
+export function generateMetadata({
+  params,
+}: {
+  params: { locale: string };
+}): Promise<Metadata> {
+  return buildPageMetadata({
+    locale: params.locale,
+    key: "univers",
+    path: "/univers",
+  });
+}
 
 export default function Page() {
   return <UniversClient />;

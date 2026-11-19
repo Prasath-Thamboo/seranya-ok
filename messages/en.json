@@ -555,5 +555,189 @@
       "cancelSuccessNoDate": "Your subscription has been cancelled. You keep access until the end of the current period.",
       "cancelError": "Error while cancelling the subscription."
     }
+  },
+  "pageMeta": {
+    "about": {
+      "title": "About",
+      "description": "Seranya is a digital space of peace dedicated to yoga, meditation and Buddhist philosophy."
+    },
+    "contact": {
+      "title": "Contact",
+      "description": "A technical issue, a question about Seranya, or an idea to share? Get in touch."
+    },
+    "confidentialite": {
+      "title": "Privacy Policy",
+      "description": "Seranya's privacy policy: data collected, GDPR rights, Google Analytics and payments."
+    },
+    "cookies": {
+      "title": "Cookie Policy",
+      "description": "Seranya's cookie policy: cookies used, purposes, retention periods and consent management."
+    },
+    "mentions": {
+      "title": "Legal Notice",
+      "description": "Legal notice for the Seranya website: publisher, hosting, intellectual property and contact."
+    },
+    "encyclopedie": {
+      "title": "Encyclopedia",
+      "description": "Find the essential definitions of yoga and Buddhist philosophy on Seranya."
+    },
+    "eveil": {
+      "title": "Awakening — The benefits of yoga",
+      "description": "Why practise yoga? Discover all the benefits of yoga for body and mind: flexibility, strength, breathing, stress management and inner serenity."
+    },
+    "posts": {
+      "title": "Articles",
+      "description": "Explore Seranya: all our articles on yoga, meditation and Buddhist philosophy."
+    },
+    "rgpd": {
+      "title": "Exercise your GDPR rights",
+      "description": "Request access, rectification, erasure or portability of your data, or object to its processing."
+    },
+    "subscription": {
+      "title": "Subscription",
+      "description": "Get full access to Seranya's content, become an active editor and join a passionate community."
+    },
+    "subscriptionSuccess": {
+      "title": "Subscription confirmed",
+      "description": "Your Seranya subscription is confirmed."
+    },
+    "subscriptionCancel": {
+      "title": "Payment cancelled",
+      "description": "Your payment was cancelled."
+    },
+    "tutoriels": {
+      "title": "Tutorials",
+      "description": "Discover our videos to practise yoga and Buddhist meditation with Seranya."
+    },
+    "univers": {
+      "title": "The Universe",
+      "description": "Articles, video tutorials and definitions — all of Seranya's knowledge in one place."
+    },
+    "login": {
+      "title": "Log in",
+      "description": "Log in to your Seranya account."
+    },
+    "register": {
+      "title": "Create an account",
+      "description": "Create your Seranya account and join the community."
+    },
+    "confirm": {
+      "title": "Account confirmation",
+      "description": "Confirm your Seranya account."
+    },
+    "confirmEmailChange": {
+      "title": "Email change confirmation",
+      "description": "Confirm the email address change for your Seranya account."
+    },
+    "forgotPassword": {
+      "title": "Forgot password",
+      "description": "Reset the password for your Seranya account."
+    },
+    "resetPassword": {
+      "title": "Reset password",
+      "description": "Choose a new password for your Seranya account."
+    },
+    "compte": {
+      "title": "My account",
+      "description": "Manage your personal information and your Seranya account."
+    },
+    "postNotFound": {
+      "title": "Article not found",
+      "description": "This article does not exist or has been deleted."
+    },
+    "unitNotFound": {
+      "title": "Entity not found",
+      "description": "This entity does not exist or has been deleted."
+    },
+    "classNotFound": {
+      "title": "Class not found",
+      "description": "This class does not exist or has been deleted."
+    },
+    "fallback": {
+      "post": "Discover “{title}” on Seranya.",
+      "entity": "Discover {title} in the Seranya universe."
+    }
+  },
+  "about": {
+    "title": "About",
+    "intro": "Seranya is a digital space of peace dedicated to yoga, meditation and Buddhist philosophy — for those seeking to cultivate their inner balance.",
+    "story": {
+      "title": "Our story",
+      "p1": "Seranya was born from a passion for contemplative practices and a desire to make them accessible to everyone. The project brings together carefully selected resources on yoga and meditation, in a spirit of genuine sharing.",
+      "p2": "Whether you are a beginner or an experienced practitioner, you will find articles, guides and tutorials here to nourish your daily practice — at your own pace, simply.",
+      "p3": "The name <strong>Seranya</strong> evokes serenity and awakening: a constant reminder that the inner journey begins with a single conscious breath."
+    },
+    "values": {
+      "title": "Our values",
+      "serenity": {
+        "title": "Serenity",
+        "description": "Every practice is an invitation to slow down, breathe and reconnect with the present moment."
+      },
+      "kindness": {
+        "title": "Kindness",
+        "description": "A community built on compassion, respect and welcoming everyone, whatever their level."
+      },
+      "knowledge": {
+        "title": "Knowledge",
+        "description": "Articles, guides and tutorials drawn from the traditions of yoga and Buddhist meditation."
+      },
+      "community": {
+        "title": "Community",
+        "description": "A shared space to progress together, inspire one another and grow on the inner path."
+      }
+    },
+    "cta": {
+      "title": "Join us",
+      "text": "Explore our articles, share your experiences and move forward on your path with us.",
+      "register": "Create an account",
+      "contact": "Contact us"
+    }
+  },
+  "subscriptionResult": {
+    "success": {
+      "title": "Subscription confirmed",
+      "text": "Thank you for your trust. Your premium access is being activated and will be available in a few moments.",
+      "back": "Back to home"
+    },
+    "cancel": {
+      "title": "Payment cancelled",
+      "text": "You have not been charged. You can try again at any time from the subscription page.",
+      "back": "Back to plans"
+    }
+  },
+  "postDetail": {
+    "notFound": "Content not available.",
+    "backToPosts": "Back to articles",
+    "related": "Related articles",
+    "noRelated": "No related articles.",
+    "scheduled": "Scheduled for {date}",
+    "locked": "The full article is reserved for subscribers",
+    "gallery": "Gallery",
+    "galleryAlt": "{title} — image {index}"
+  },
+  "univers": {
+    "badge": "All Seranya content",
+    "title": "The Universe",
+    "subtitle": "Articles, video tutorials and definitions — all of Seranya's knowledge in one place.",
+    "filters": {
+      "all": "All",
+      "posts": "Articles",
+      "tutorials": "Tutorials",
+      "definitions": "Definitions"
+    },
+    "searchPlaceholder": "Search…",
+    "empty": "No content found.",
+    "tutorialBadge": "Tutorial",
+    "definitionBadge": "Definition",
+    "videoLocked": "Video reserved for subscribers"
+  },
+  "entityDetail": {
+    "biography": "Biography",
+    "news": "News",
+    "gallery": "Gallery",
+    "noBiography": "No biography available.",
+    "noNews": "No news for now.",
+    "newsLocked": "News is reserved for subscribers",
+    "notFound": "Unit not found"
   }
 }

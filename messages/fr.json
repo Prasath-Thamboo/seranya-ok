@@ -555,5 +555,189 @@
       "cancelSuccessNoDate": "Ton abonnement a été résilié. Tu conserves l'accès jusqu'à la fin de la période en cours.",
       "cancelError": "Erreur lors de la résiliation de l'abonnement."
     }
+  },
+  "pageMeta": {
+    "about": {
+      "title": "À propos",
+      "description": "Seranya est un espace de paix numérique dédié au yoga, à la méditation et à la philosophie bouddhiste."
+    },
+    "contact": {
+      "title": "Contact",
+      "description": "Un problème technique, une question sur l'univers Seranya, ou une idée à partager ? Contactez-nous."
+    },
+    "confidentialite": {
+      "title": "Politique de Confidentialité",
+      "description": "Politique de confidentialité de Seranya : données collectées, droits RGPD, Google Analytics et paiements."
+    },
+    "cookies": {
+      "title": "Politique de Cookies",
+      "description": "Politique de cookies de Seranya : liste des cookies utilisés, finalités, durées de conservation et gestion du consentement."
+    },
+    "mentions": {
+      "title": "Mentions Légales",
+      "description": "Mentions légales du site Seranya : éditeur, hébergement, propriété intellectuelle et contact."
+    },
+    "encyclopedie": {
+      "title": "Encyclopédie",
+      "description": "Retrouvez les définitions essentielles du yoga et de la philosophie bouddhiste sur Seranya."
+    },
+    "eveil": {
+      "title": "Éveil — Les bienfaits du yoga",
+      "description": "Pourquoi pratiquer le yoga ? Découvrez tous les bienfaits du yoga pour le corps et l'esprit : souplesse, force, respiration, gestion du stress et sérénité intérieure."
+    },
+    "posts": {
+      "title": "Articles",
+      "description": "Exploration de l'univers Seranya : tous nos articles sur le yoga, la méditation et la philosophie bouddhiste."
+    },
+    "rgpd": {
+      "title": "Exercer vos droits RGPD",
+      "description": "Demandez l'accès, la rectification, la suppression, la portabilité de vos données ou opposez-vous à leur traitement."
+    },
+    "subscription": {
+      "title": "Abonnement",
+      "description": "Accédez à l'intégralité du contenu Seranya, devenez éditeur actif et rejoignez une communauté passionnée."
+    },
+    "subscriptionSuccess": {
+      "title": "Abonnement confirmé",
+      "description": "Votre abonnement Seranya est confirmé."
+    },
+    "subscriptionCancel": {
+      "title": "Paiement annulé",
+      "description": "Votre paiement a été annulé."
+    },
+    "tutoriels": {
+      "title": "Tutoriels",
+      "description": "Découvrez nos vidéos pour pratiquer le yoga et la méditation bouddhiste avec Seranya."
+    },
+    "univers": {
+      "title": "L'Univers",
+      "description": "Articles, tutoriels vidéo et définitions — toute la connaissance Seranya réunie en un seul endroit."
+    },
+    "login": {
+      "title": "Connexion",
+      "description": "Connectez-vous à votre compte Seranya."
+    },
+    "register": {
+      "title": "Créer un compte",
+      "description": "Créez votre compte Seranya et rejoignez la communauté."
+    },
+    "confirm": {
+      "title": "Confirmation de compte",
+      "description": "Confirmez votre compte Seranya."
+    },
+    "confirmEmailChange": {
+      "title": "Confirmation de changement d'email",
+      "description": "Confirmez le changement d'adresse email de votre compte Seranya."
+    },
+    "forgotPassword": {
+      "title": "Mot de passe oublié",
+      "description": "Réinitialisez le mot de passe de votre compte Seranya."
+    },
+    "resetPassword": {
+      "title": "Réinitialiser le mot de passe",
+      "description": "Choisissez un nouveau mot de passe pour votre compte Seranya."
+    },
+    "compte": {
+      "title": "Mon compte",
+      "description": "Gérez vos informations personnelles et votre compte Seranya."
+    },
+    "postNotFound": {
+      "title": "Article introuvable",
+      "description": "Cet article n'existe pas ou a été supprimé."
+    },
+    "unitNotFound": {
+      "title": "Entité introuvable",
+      "description": "Cette entité n'existe pas ou a été supprimée."
+    },
+    "classNotFound": {
+      "title": "Classe introuvable",
+      "description": "Cette classe n'existe pas ou a été supprimée."
+    },
+    "fallback": {
+      "post": "Découvrez « {title} » sur Seranya.",
+      "entity": "Découvrez {title} dans l'univers Seranya."
+    }
+  },
+  "about": {
+    "title": "À propos",
+    "intro": "Seranya est un espace de paix numérique dédié au yoga, à la méditation et à la philosophie bouddhiste — pour ceux qui cherchent à cultiver leur équilibre intérieur.",
+    "story": {
+      "title": "Notre histoire",
+      "p1": "Seranya est née d'une passion pour les pratiques contemplatives et d'un désir de les rendre accessibles à tous. Ce projet réunit des ressources soigneusement sélectionnées autour du yoga et de la méditation, dans un esprit de partage authentique.",
+      "p2": "Que vous soyez débutant ou pratiquant confirmé, vous trouverez ici des articles, des guides et des tutoriels pour nourrir votre pratique au quotidien — à votre rythme, en toute simplicité.",
+      "p3": "Le nom <strong>Seranya</strong> évoque la sérénité et l'éveil : un rappel constant que le voyage intérieur commence par un seul souffle conscient."
+    },
+    "values": {
+      "title": "Nos valeurs",
+      "serenity": {
+        "title": "Sérénité",
+        "description": "Chaque pratique est une invitation à ralentir, à respirer et à renouer avec le moment présent."
+      },
+      "kindness": {
+        "title": "Bienveillance",
+        "description": "Une communauté fondée sur la compassion, le respect et l'accueil de chacun, quel que soit son niveau."
+      },
+      "knowledge": {
+        "title": "Connaissance",
+        "description": "Articles, guides et tutoriels issus des traditions du yoga et de la méditation bouddhiste."
+      },
+      "community": {
+        "title": "Communauté",
+        "description": "Un espace partagé pour progresser ensemble, s'inspirer mutuellement et grandir sur le chemin intérieur."
+      }
+    },
+    "cta": {
+      "title": "Rejoignez-nous",
+      "text": "Explorez nos articles, partagez vos expériences et avancez sur votre chemin avec nous.",
+      "register": "Créer un compte",
+      "contact": "Nous contacter"
+    }
+  },
+  "subscriptionResult": {
+    "success": {
+      "title": "Abonnement confirmé",
+      "text": "Merci pour votre confiance. Votre accès premium est en cours d'activation et sera disponible dans quelques instants.",
+      "back": "Retour à l'accueil"
+    },
+    "cancel": {
+      "title": "Paiement annulé",
+      "text": "Vous n'avez pas été débité. Vous pouvez réessayer à tout moment depuis la page d'abonnement.",
+      "back": "Retour aux plans"
+    }
+  },
+  "postDetail": {
+    "notFound": "Contenu non disponible.",
+    "backToPosts": "Retour aux articles",
+    "related": "Articles similaires",
+    "noRelated": "Aucun article similaire.",
+    "scheduled": "Prévu le {date}",
+    "locked": "L'article complet est réservé aux abonnés",
+    "gallery": "Galerie",
+    "galleryAlt": "{title} — image {index}"
+  },
+  "univers": {
+    "badge": "Tout le contenu Seranya",
+    "title": "L'Univers",
+    "subtitle": "Articles, tutoriels vidéo et définitions — toute la connaissance Seranya réunie en un seul endroit.",
+    "filters": {
+      "all": "Tout",
+      "posts": "Articles",
+      "tutorials": "Tutoriels",
+      "definitions": "Définitions"
+    },
+    "searchPlaceholder": "Rechercher…",
+    "empty": "Aucun contenu trouvé.",
+    "tutorialBadge": "Tutoriel",
+    "definitionBadge": "Définition",
+    "videoLocked": "Vidéo réservée aux abonnés"
+  },
+  "entityDetail": {
+    "biography": "Biographie",
+    "news": "Nouvelles",
+    "gallery": "Galerie",
+    "noBiography": "Aucune biographie disponible.",
+    "noNews": "Pas de nouvelles pour le moment.",
+    "newsLocked": "Les nouvelles sont réservées aux abonnés",
+    "notFound": "Unité non trouvée"
   }
 }

@@ -1,11 +1,18 @@
 import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/i18n/metadata";
 import ConfirmEmailChangeClient from "./ConfirmEmailChangeClient";
 
-export const metadata: Metadata = {
-  title: "Confirmation de changement d'email",
-  description: "Confirmez le changement d'adresse email de votre compte Seranya.",
-  robots: { index: false, follow: true },
-};
+export function generateMetadata({
+  params,
+}: {
+  params: { locale: string };
+}): Promise<Metadata> {
+  return buildPageMetadata({
+    locale: params.locale,
+    key: "confirmEmailChange",
+    robots: { index: false, follow: true },
+  });
+}
 
 export default function Page() {
   return <ConfirmEmailChangeClient />;

@@ -1,12 +1,18 @@
 import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/i18n/metadata";
 import RgpdClient from "./RgpdClient";
 
-export const metadata: Metadata = {
-  title: "Exercer vos droits RGPD",
-  description:
-    "Demandez l'accès, la rectification, la suppression, la portabilité de vos données ou opposez-vous à leur traitement.",
-  alternates: { canonical: "/rgpd" },
-};
+export function generateMetadata({
+  params,
+}: {
+  params: { locale: string };
+}): Promise<Metadata> {
+  return buildPageMetadata({
+    locale: params.locale,
+    key: "rgpd",
+    path: "/rgpd",
+  });
+}
 
 export default function Page() {
   return <RgpdClient />;

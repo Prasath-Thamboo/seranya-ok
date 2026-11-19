@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
+import { localizedAlternates, localizedPath } from "@/lib/i18n/metadata";
 import { fetchClassById } from "@/lib/queries/ClassQueries";
 import { getImageUrl } from "@/utils/image";
 import { UploadType, UploadModel } from "@/lib/models/ClassModels";
@@ -24,25 +26,26 @@ function getClassImage(classe: Awaited<ReturnType<typeof getClass>>) {
 export async function generateMetadata({
   params,
 }: {
-  params: { id: string };
+  params: { id: string; locale: string };
 }): Promise<Metadata> {
   const classe = await getClass(params.id);
+  const t = await getTranslations({ locale: params.locale, namespace: "pageMeta" });
 
   if (!classe) {
     return {
-      title: "Classe introuvable",
-      description: "Cette classe n'existe pas ou a été supprimée.",
+      title: t("classNotFound.title"),
+      description: t("classNotFound.description"),
     };
   }
 
   const description =
-    (classe.subtitle || classe.intro || `Découvrez la classe ${classe.title} dans l'univers Seranya.`).slice(0, 160);
+    (classe.subtitle || classe.intro || t("fallback.entity", { title: classe.title })).slice(0, 160);
   const image = getClassImage(classe);
 
   return {
     title: classe.title,
     description,
-    alternates: { canonical: `/univers/classes/${classe.id}` },
+    alternates: localizedAlternates(params.locale, `/univers/classes/${classe.id}`),
     openGraph: {
       title: classe.title,
       description,
@@ -58,7 +61,7 @@ export async function generateMetadata({
   };
 }
 
-export default async function Page({ params }: { params: { id: string } }) {
+export default async function Page({ params }: { params: { id: string; locale: string } }) {
   const classe = await getClass(params.id);
 
   const jsonLd = classe
@@ -66,8 +69,8 @@ export default async function Page({ params }: { params: { id: string } }) {
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Univers", item: `${siteUrl}/univers` },
-          { "@type": "ListItem", position: 2, name: classe.title, item: `${siteUrl}/univers/classes/${classe.id}` },
+          { "@type": "ListItem", position: 1, name: "Univers", item: `${siteUrl}${localizedPath(params.locale, "/univers")}` },
+          { "@type": "ListItem", position: 2, name: classe.title, item: `${siteUrl}${localizedPath(params.locale, `/univers/classes/${classe.id}`)}` },
         ],
       }
     : null;
