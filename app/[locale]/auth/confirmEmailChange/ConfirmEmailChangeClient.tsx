@@ -42,17 +42,17 @@ function ConfirmEmailChangeContent() {
     <div className="flex min-h-screen flex-col items-center justify-center bg-page px-6 text-center font-sans text-ink">
       {confirmationMessage ? (
         <>
-          <h1 className="mb-6 font-serif text-3xl font-medium text-ink">{t('successTitle')}</h1>
+          <h1 className="mb-6 font-serif text-3xl md:text-4xl font-light tracking-[-0.015em] text-ink">{t('successTitle')}</h1>
           <p className="mb-8 text-ink-soft">{confirmationMessage}</p>
         </>
       ) : errorMessage ? (
         <>
-          <h1 className="mb-6 font-serif text-3xl font-medium text-danger">{t('errorTitle')}</h1>
+          <h1 className="mb-6 font-serif text-3xl md:text-4xl font-light tracking-[-0.015em] text-danger">{t('errorTitle')}</h1>
           <p className="mb-8 text-ink-soft">{errorMessage}</p>
         </>
       ) : (
         <>
-          <h1 className="mb-6 font-serif text-3xl font-medium text-ink">{t('pendingTitle')}</h1>
+          <h1 className="mb-6 font-serif text-3xl md:text-4xl font-light tracking-[-0.015em] text-ink">{t('pendingTitle')}</h1>
           <p className="mb-8 text-ink-soft">{t('pendingBody')}</p>
         </>
       )}

@@ -118,7 +118,7 @@ const UnitDetailPage = () => {
             <Skeleton active paragraph={{ rows: 2 }} title={{ width: 280 }} />
           ) : (
             <>
-              <h1 className="font-serif text-4xl font-medium text-white text-shadow-sm sm:text-5xl lg:text-6xl">
+              <h1 className="font-serif text-4xl font-light tracking-[-0.015em] text-white text-shadow-sm sm:text-5xl lg:text-6xl">
                 {unit?.title}
               </h1>
               <div className="mt-3">
@@ -175,7 +175,7 @@ const UnitDetailPage = () => {
       <div className="mx-auto mt-16 max-w-6xl px-6 lg:flex lg:items-start lg:gap-10">
         {/* Sidebar */}
         <aside className="lg:sticky lg:top-24 lg:w-1/4">
-          <div className="rounded-2xl border border-line bg-raised p-6 shadow-sm">
+          <div className="rounded-[1.75rem] border border-line/70 bg-raised p-6 shadow-sm">
             <div className="flex flex-col items-center gap-4">
               {loadingUnit ? (
                 <Skeleton.Avatar active size={96} shape="circle" />
@@ -194,7 +194,7 @@ const UnitDetailPage = () => {
                   />
                 </div>
               )}
-              <h2 className="font-serif text-lg font-medium text-ink">{unit?.title}</h2>
+              <h2 className="font-serif text-lg font-normal text-ink">{unit?.title}</h2>
               <Badge role={unit?.type || "DEFAULT"} />
             </div>
 
@@ -239,7 +239,7 @@ const UnitDetailPage = () => {
                         preview={false}
                       />
                     </div>
-                    <h3 className="font-serif text-sm font-medium text-ink">{rc.title}</h3>
+                    <h3 className="font-serif text-sm font-normal text-ink">{rc.title}</h3>
                   </div>
                 ))}
               </div>
@@ -251,12 +251,12 @@ const UnitDetailPage = () => {
         <div className={`mt-10 lg:mt-0 lg:w-3/4 transition-opacity duration-500 ${showContent ? "opacity-100" : "opacity-0"}`}>
           {activeSection === "biographie" && (
             <section className="mx-auto max-w-3xl">
-              <h2 className="mb-8 font-serif text-3xl font-medium text-ink">{t("biography")}</h2>
+              <h2 className="mb-8 font-serif text-3xl md:text-4xl font-light tracking-[-0.015em] text-ink">{t("biography")}</h2>
               {loadingUnit ? (
                 <Skeleton active paragraph={{ rows: 6 }} />
               ) : (
                 <div
-                  className="text-lg leading-relaxed text-ink-soft first-letter:float-left first-letter:mr-3 first-letter:font-serif first-letter:text-7xl first-letter:font-medium first-letter:text-ink [&_p]:mb-4"
+                  className="text-lg leading-relaxed text-ink-soft first-letter:float-left first-letter:mr-3 first-letter:font-serif first-letter:text-7xl first-letter:font-light tracking-[-0.015em] first-letter:text-ink [&_p]:mb-4"
                   dangerouslySetInnerHTML={{ __html: unit?.bio || `<p>${t("noBiography")}</p>` }}
                 />
               )}
@@ -265,7 +265,7 @@ const UnitDetailPage = () => {
 
           {activeSection === "galerie" && (
             <section className="mx-auto max-w-3xl">
-              <h2 className="mb-8 font-serif text-3xl font-medium text-ink">{t("gallery")}</h2>
+              <h2 className="mb-8 font-serif text-3xl md:text-4xl font-light tracking-[-0.015em] text-ink">{t("gallery")}</h2>
               <Masonry breakpointCols={{ default: 3, 1100: 2, 700: 1 }} className="-ml-4 flex w-auto" columnClassName="pl-4">
                 {unit?.gallery && unit.gallery.length > 0 ? (
                   unit.gallery.map((imgUrl, index) => (
@@ -289,7 +289,7 @@ const UnitDetailPage = () => {
 
           {activeSection === "nouvelles" && (
             <section className="mx-auto max-w-3xl">
-              <h2 className="mb-8 font-serif text-3xl font-medium text-ink">{t("news")}</h2>
+              <h2 className="mb-8 font-serif text-3xl md:text-4xl font-light tracking-[-0.015em] text-ink">{t("news")}</h2>
               {loadingUser || loadingUnit ? (
                 <Skeleton active paragraph={{ rows: 4 }} />
               ) : !isSubscribed ? (
@@ -298,7 +298,7 @@ const UnitDetailPage = () => {
                 </div>
               ) : unit?.story ? (
                 <div
-                  className="text-lg leading-relaxed text-ink-soft first-letter:float-left first-letter:mr-3 first-letter:font-serif first-letter:text-7xl first-letter:font-medium first-letter:text-ink [&_p]:mb-4"
+                  className="text-lg leading-relaxed text-ink-soft first-letter:float-left first-letter:mr-3 first-letter:font-serif first-letter:text-7xl first-letter:font-light tracking-[-0.015em] first-letter:text-ink [&_p]:mb-4"
                   dangerouslySetInnerHTML={{ __html: unit.story }}
                 />
               ) : (

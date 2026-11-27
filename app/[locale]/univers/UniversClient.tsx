@@ -15,6 +15,8 @@ import { PostModel } from "@/lib/models/PostModels";
 import { TutorialModel } from "@/lib/models/TutorialModels";
 import { DefinitionModel } from "@/lib/models/DefinitionModels";
 import SubscriptionLock from "@/components/SubscriptionLock";
+import PageHero from "@/components/ui/PageHero";
+import { LotusMark } from "@/components/ui/Breath";
 
 /* ── Types ── */
 type ContentType = "all" | "posts" | "tutorials" | "definitions";
@@ -43,7 +45,7 @@ const fadeUp = {
 };
 
 const CARD =
-  "group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-raised shadow-sm transition-all duration-300 ease-calm hover:-translate-y-0.5 hover:shadow-md";
+  "group flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-line/70 bg-raised shadow-sm transition-all duration-500 ease-calm hover:-translate-y-1 hover:border-line-strong hover:shadow-[0_30px_60px_-30px_rgba(43,36,29,0.25)]";
 
 /* ── Cards ── */
 function PostCard({ post }: { post: PostModel }) {
@@ -61,8 +63,8 @@ function PostCard({ post }: { post: PostModel }) {
               className="transition-transform duration-500 ease-calm group-hover:scale-[1.03]"
             />
           ) : (
-            <div className="flex h-full w-full items-center justify-center">
-              <LuNewspaper className="h-10 w-10 text-ink-muted" />
+            <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-beige-soft via-sunken to-accent-soft">
+              <LotusMark className="h-10 w-20 text-accent/50" />
             </div>
           )}
         </div>
@@ -70,7 +72,7 @@ function PostCard({ post }: { post: PostModel }) {
           <span className="mb-2 self-start rounded-full bg-accent-soft px-2.5 py-0.5 text-xs font-sans uppercase tracking-[0.14em] text-accent">
             {post.type}
           </span>
-          <h3 className="mb-2 font-serif text-lg font-medium text-ink transition-colors group-hover:text-accent line-clamp-2">
+          <h3 className="mb-2 font-serif text-lg font-normal text-ink transition-colors group-hover:text-accent line-clamp-2">
             {post.title}
           </h3>
           <p className="flex-grow text-sm leading-relaxed text-ink-soft line-clamp-3">{post.intro}</p>
@@ -118,7 +120,7 @@ function TutorialCard({ tutorial, hasFullAccess }: { tutorial: TutorialModel; ha
         <span className="mb-2 self-start rounded-full bg-warm-soft px-2.5 py-0.5 text-xs font-sans uppercase tracking-[0.14em] text-warm">
           {t("tutorialBadge")}
         </span>
-        <h3 className="mb-2 font-serif text-lg font-medium text-ink transition-colors group-hover:text-accent line-clamp-2">
+        <h3 className="mb-2 font-serif text-lg font-normal text-ink transition-colors group-hover:text-accent line-clamp-2">
           {tutorial.title}
         </h3>
         {tutorial.description && (
@@ -146,7 +148,7 @@ function DefinitionCard({ def }: { def: DefinitionModel }) {
   return (
     <motion.div variants={fadeUp} className={CARD}>
       <div className="relative flex h-20 items-center bg-accent-soft px-5">
-        <span className="select-none font-serif text-5xl font-medium text-accent/30">
+        <span className="select-none font-serif text-5xl font-light tracking-[-0.015em] text-accent/30">
           {def.term[0]?.toUpperCase()}
         </span>
         <span className="absolute right-3 top-3 rounded-full bg-raised px-2.5 py-0.5 text-xs font-sans uppercase tracking-[0.14em] text-accent">
@@ -154,7 +156,7 @@ function DefinitionCard({ def }: { def: DefinitionModel }) {
         </span>
       </div>
       <div className="flex flex-1 flex-col p-5">
-        <h3 className="mb-2 font-serif text-lg font-medium text-ink">{def.term}</h3>
+        <h3 className="mb-2 font-serif text-lg font-normal text-ink">{def.term}</h3>
         <p className="flex-grow text-sm leading-relaxed text-ink-soft line-clamp-4">{def.definition}</p>
         <p className="mt-3 text-xs text-ink-muted">
           {new Date(def.createdAt).toLocaleDateString(locale)}
@@ -241,34 +243,12 @@ export default function UniversPage() {
   return (
     <div className="relative min-h-screen w-full bg-page font-sans text-ink">
 
-      {/* Bandeau d'image, fondu vers la page */}
-      {backgroundImage && (
-        <div className="pointer-events-none absolute inset-x-0 top-0 z-0 h-[62vh]">
-          <Image src={backgroundImage} alt="" fill priority sizes="100vw" style={{ objectFit: "cover" }} />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/25 via-black/15 to-transparent" />
-          <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-b from-transparent to-page" />
-        </div>
-      )}
+      <PageHero eyebrow={t("badge")} title={t("title")} subtitle={t("subtitle")} image={backgroundImage || null} />
 
       <div className="relative z-10">
-        {/* Hero */}
-        <section className="flex min-h-[46vh] flex-col items-center justify-center px-6 pb-14 pt-36 text-center">
-          <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}>
-            <span className="mb-5 inline-block rounded-full border border-white/40 bg-white/10 px-4 py-1.5 text-xs font-sans uppercase tracking-[0.2em] text-white backdrop-blur-sm">
-              {t("badge")}
-            </span>
-            <h1 className="mb-4 font-serif text-5xl font-medium leading-tight text-white md:text-6xl text-shadow-sm">
-              {t("title")}
-            </h1>
-            <p className="mx-auto max-w-xl text-lg leading-relaxed text-white/90 text-shadow-sm">
-              {t("subtitle")}
-            </p>
-          </motion.div>
-        </section>
-
         {/* Filtres + recherche */}
-        <div className="sticky top-16 z-20 border-b border-line bg-page/85 px-6 py-4 backdrop-blur-md">
-          <div className="mx-auto flex max-w-6xl flex-col items-center gap-4 sm:flex-row">
+        <div className="sticky top-[5.25rem] z-20 px-3 sm:top-24 sm:px-6">
+          <div className="mx-auto flex max-w-6xl flex-col items-center gap-3 rounded-[2rem] border border-line/80 bg-page/85 p-2 shadow-[0_12px_40px_-24px_rgba(43,36,29,0.35)] backdrop-blur-xl sm:flex-row sm:rounded-full">
             <div className="flex flex-wrap items-center justify-center gap-2">
               {FILTERS.map((f) => (
                 <button
@@ -297,7 +277,7 @@ export default function UniversPage() {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder={t("searchPlaceholder")}
-                className="h-10 w-full rounded-full border border-line bg-raised pl-9 pr-4 text-sm text-ink placeholder-ink-muted transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/25"
+                className="h-10 w-full rounded-full border border-transparent bg-sunken/70 pl-9 pr-4 text-sm text-ink placeholder-ink-muted transition-colors focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/25"
               />
               <LuSearch className="absolute left-3 top-1/2 -translate-y-1/2 text-ink-muted" />
             </div>

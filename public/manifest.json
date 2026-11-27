@@ -1,20 +1,14 @@
 {
-    "name": "SeranyaNext",
-    "short_name": "Seranya",
-    "icons": [
-      {
-        "src": "/logos/seranyaicon.png",
-        "type": "image/png",
-        "sizes": "192x192"
-      },
-      {
-        "src": "/logos/seranyaicon.png",
-        "type": "image/png",
-        "sizes": "512x512"
-      }
-    ],
-    "theme_color": "#000000",
-    "background_color": "#ffffff",
-    "display": "standalone"
-  }
-  
+  "name": "Seranya",
+  "short_name": "Seranya",
+  "description": "Yoga & méditation pour débutants",
+  "icons": [
+    { "src": "/logos/brand/icon-192.png", "type": "image/png", "sizes": "192x192" },
+    { "src": "/logos/brand/icon-512.png", "type": "image/png", "sizes": "512x512" },
+    { "src": "/logos/brand/icon-maskable-512.png", "type": "image/png", "sizes": "512x512", "purpose": "maskable" },
+    { "src": "/logos/brand/favicon.svg", "type": "image/svg+xml", "sizes": "any" }
+  ],
+  "theme_color": "#5C6B52",
+  "background_color": "#FAF7F2",
+  "display": "standalone"
+}

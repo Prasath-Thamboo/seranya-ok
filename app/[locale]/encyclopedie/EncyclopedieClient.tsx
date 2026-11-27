@@ -146,10 +146,10 @@ const EncyclopediePage: React.FC = () => {
             {filtered.map((def) => (
               <div
                 key={def.id}
-                className="rounded-2xl border border-line bg-raised p-6 shadow-sm transition-all duration-300 ease-calm hover:-translate-y-0.5 hover:shadow-md"
+                className="rounded-[1.75rem] border border-line/70 bg-raised p-6 shadow-sm transition-all duration-500 ease-calm hover:-translate-y-1 hover:border-line-strong hover:shadow-[0_30px_60px_-30px_rgba(43,36,29,0.25)]"
               >
                 <div className="mb-3 flex items-start justify-between">
-                  <h3 className="font-serif text-lg font-medium text-ink">{def.term}</h3>
+                  <h3 className="font-serif text-lg font-normal text-ink">{def.term}</h3>
                   {def.category && (
                     <span className="ml-2 whitespace-nowrap rounded-full bg-accent-soft px-2.5 py-0.5 text-xs font-sans text-accent">
                       {def.category}

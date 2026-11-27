@@ -9,10 +9,11 @@ const Loader = () => {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-page">
       <Image
-        src="/logos/seranyaicon.png"
+        src="/logos/brand/seranya-icon-sage.svg"
+        unoptimized
         alt="Chargement"
-        width={120}
-        height={120}
+        width={72}
+        height={72}
         className="object-contain [animation:breathe_2.4s_ease-in-out_infinite]"
         priority
       />

@@ -13,7 +13,7 @@ export default function SuccessClient() {
           <LuCheckCircle className="h-8 w-8" />
         </span>
 
-        <h1 className="mb-4 font-serif text-3xl font-medium text-ink md:text-4xl">{t("title")}</h1>
+        <h1 className="mb-4 font-serif text-3xl font-light tracking-[-0.015em] text-ink md:text-5xl">{t("title")}</h1>
 
         <p className="mb-10 leading-relaxed text-ink-soft">
           {t("text")}
@@ -21,7 +21,7 @@ export default function SuccessClient() {
 
         <Link
           href="/"
-          className="inline-flex items-center justify-center gap-2 rounded-full bg-accent px-8 py-3 text-sm font-sans text-ink-invert transition-all duration-200 hover:bg-accent-hover"
+          className="btn-primary transition-all duration-200 hover:bg-accent-hover"
         >
           {t("back")}
         </Link>

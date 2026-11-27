@@ -50,7 +50,7 @@ const Reader: React.FC<ReaderProps> = ({ text }) => {
   };
 
   return (
-    <div className="relative rounded-2xl border border-line bg-raised p-5 shadow-sm">
+    <div className="relative rounded-[1.75rem] border border-line/70 bg-raised p-5 shadow-sm">
       <div
         className="font-sans text-lg leading-relaxed text-ink-soft [&_p]:mb-4"
         dangerouslySetInnerHTML={{ __html: pages[currentPage] || '' }}

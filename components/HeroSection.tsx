@@ -2,6 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
+import { BreathRings } from "@/components/ui/Breath";
 
 interface HeroSectionProps {
   backgroundImage: string;
@@ -20,10 +21,10 @@ interface HeroSectionProps {
 }
 
 /**
- * Hero unifié — imagerie traitée en lumière douce, fondu élégant vers la
- * couleur de page en bas, titrage serif en casse normale, CTA pilule.
- * Les props de couleur héritées sont désormais optionnelles et ignorées :
- * le hero suit la charte.
+ * Hero des pages de contenu (refonte v2) — mise en page éditoriale claire :
+ * titre serif à gauche (seconde ligne en italique sauge), image en arche à
+ * droite entourée du cercle qui respire. Les props de couleur héritées sont
+ * optionnelles et ignorées : le hero suit la charte.
  */
 const HeroSection: React.FC<HeroSectionProps> = ({
   backgroundImage,
@@ -36,51 +37,43 @@ const HeroSection: React.FC<HeroSectionProps> = ({
   button2Url,
 }) => {
   return (
-    <section className="relative flex h-[82vh] min-h-[560px] items-center justify-center overflow-hidden bg-page">
-      <Image
-        src={backgroundImage}
-        alt=""
-        fill
-        priority
-        sizes="100vw"
-        style={{ objectFit: "cover" }}
-        className="scale-105"
-      />
+    <section className="relative overflow-hidden bg-page pb-20 pt-36 md:pb-28 md:pt-40">
+      <div aria-hidden className="pointer-events-none absolute -right-[25%] -top-[40%] h-[800px] w-[800px] rounded-full bg-beige/60 blur-[120px]" />
 
-      {/* Voile clair léger pour la lisibilité + fondu vers la page en bas */}
-      <div className="absolute inset-0 bg-gradient-to-b from-black/25 via-black/20 to-transparent" />
-      <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-b from-transparent to-page" />
-
-      <div className="relative z-10 mx-auto max-w-2xl px-6 text-center">
-        <h1 className="font-serif text-4xl font-medium leading-tight text-white sm:text-6xl text-shadow-sm">
-          {title}
-          <span className="mt-2 block text-white/95">{strongTitle}</span>
-        </h1>
-
-        <p className="mx-auto mt-6 max-w-lg font-sans text-base leading-relaxed text-white/90 sm:text-lg text-shadow-sm">
-          {content}
-        </p>
-
-        <div className="mt-10 flex flex-wrap justify-center gap-4">
-          <a
-            href={button1Url}
-            className="rounded-full bg-accent px-8 py-3 text-sm font-sans text-ink-invert shadow-md transition-all duration-300 ease-calm hover:-translate-y-0.5 hover:bg-accent-hover"
+      <div className="relative mx-auto grid max-w-6xl grid-cols-1 items-center gap-16 px-6 md:grid-cols-12 md:gap-10">
+        <div className="md:col-span-7">
+          <h1 className="display text-balance text-5xl leading-[0.98] animate-fade-up sm:text-6xl lg:text-7xl">
+            {title}{" "}
+            <em className="block">{strongTitle}</em>
+          </h1>
+          <p
+            className="mt-8 max-w-lg text-lg leading-relaxed text-ink-soft animate-fade-up"
+            style={{ animationDelay: "0.15s" }}
           >
-            {button1Text}
-          </a>
-          <a
-            href={button2Url}
-            className="rounded-full border border-white/60 px-8 py-3 text-sm font-sans text-white transition-all duration-300 ease-calm hover:-translate-y-0.5 hover:bg-white/10"
-          >
-            {button2Text}
-          </a>
+            {content}
+          </p>
+          <div className="mt-10 flex flex-wrap gap-3 animate-fade-up" style={{ animationDelay: "0.25s" }}>
+            <a href={button1Url} className="btn-primary">
+              {button1Text}
+            </a>
+            <a href={button2Url} className="btn-ghost">
+              {button2Text}
+            </a>
+          </div>
         </div>
-      </div>
 
-      {/* Indicateur de scroll — mouvement lent façon respiration */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2">
-        <div className="flex h-10 w-6 items-start justify-center rounded-full border border-white/40 pt-1.5">
-          <div className="h-2.5 w-1.5 rounded-full bg-white/70 [animation:breathe_2.6s_ease-in-out_infinite]" />
+        <div className="relative mx-auto w-full max-w-[340px] animate-fade-up md:col-span-5 md:max-w-[380px]" style={{ animationDelay: "0.1s" }}>
+          <BreathRings className="left-1/2 top-1/2 aspect-square w-[150%] -translate-x-1/2 -translate-y-1/2" />
+          <div className="arch arch-45 relative aspect-[4/5] w-full shadow-[0_40px_80px_-40px_rgba(43,36,29,0.5)]">
+            <Image
+              src={backgroundImage}
+              alt=""
+              fill
+              priority
+              sizes="(min-width: 768px) 380px, 90vw"
+              className="object-cover"
+            />
+          </div>
         </div>
       </div>
     </section>

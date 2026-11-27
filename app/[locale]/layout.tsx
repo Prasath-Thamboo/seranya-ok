@@ -18,10 +18,11 @@ const fontSans = Figtree({
   variable: "--font-sans",
 });
 
-// Titres / moments de marque : serif élégante et posée (casse normale).
+// Titres / moments de marque : serif variable, axe SOFT pour des courbes
+// arrondies et organiques, opsz pour un dessin plus fin en très grande taille.
 const fontSerif = Fraunces({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
+  axes: ["SOFT", "opsz"],
   style: ["normal", "italic"],
   display: "swap",
   variable: "--font-serif",
@@ -59,10 +60,10 @@ export async function generateMetadata({
       siteName: "Seranya",
       images: [
         {
-          url: `${siteUrl}/logos/seranyaicon.png`,
+          url: `${siteUrl}/logos/brand/og.png`,
           width: 1200,
           height: 630,
-          alt: "Seranya Logo",
+          alt: "Seranya — yoga & méditation pour débutants",
         },
       ],
       locale: OG_LOCALE[locale] ?? OG_LOCALE.fr,
@@ -72,11 +73,14 @@ export async function generateMetadata({
       card: "summary_large_image",
       title: t("title"),
       description: t("twitterDescription"),
-      images: [`${siteUrl}/logos/seranyaicon.png`],
+      images: [`${siteUrl}/logos/brand/og.png`],
     },
     icons: {
-      icon: "/logos/seranyaicon.png",
-      apple: "/logos/seranyaicon.png",
+      icon: [
+        { url: "/logos/brand/favicon.svg", type: "image/svg+xml" },
+        { url: "/logos/brand/icon-192.png", type: "image/png", sizes: "192x192" },
+      ],
+      apple: { url: "/logos/brand/apple-touch-icon.png", sizes: "180x180" },
     },
     alternates: {
       canonical: isDefault ? "/" : `/${locale}`,
@@ -127,7 +131,7 @@ export default async function LocaleLayout({
         "@type": "Organization",
         name: "Seranya",
         url: siteUrl,
-        logo: `${siteUrl}/logos/seranyaicon.png`,
+        logo: `${siteUrl}/logos/brand/icon-512.png`,
       },
       {
         "@type": "WebSite",

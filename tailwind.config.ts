@@ -96,6 +96,20 @@ const config: Config = {
         page: sand[50],
         raised: '#FFFDF9',
         sunken: sand[200],
+        /* Vert profond — même famille que l'accent sauge, pour les moments
+           sombres (bandeaux, footer). Texte ivoire dessus : contraste AAA. */
+        forest: {
+          DEFAULT: '#2F3A2A',
+          deep: '#232B1F',
+          soft: '#3C4835',
+          line: 'rgba(250,247,242,0.14)',
+        },
+        /* Beige chaud : la « touche » de la charte. */
+        beige: {
+          DEFAULT: '#E6D9C3',
+          soft: '#F1E8D9',
+          deep: '#D8C6A8',
+        },
         ink: {
           DEFAULT: sand[900],
           // Assombris pour le contraste AA (muted ≥ 4.5:1 même sur fond sable).
@@ -177,6 +191,40 @@ const config: Config = {
         lg: '0 20px 50px rgba(43,36,29,0.10)',
         xl: '0 28px 70px rgba(43,36,29,0.12)',
         'white-glow': '0 8px 30px rgba(43,36,29,0.08)',
+      },
+      keyframes: {
+        /* Cycle de respiration : 4 s d'inspiration, 4 s d'expiration. */
+        breath: {
+          '0%, 100%': { transform: 'scale(0.86)' },
+          '50%': { transform: 'scale(1)' },
+        },
+        'breath-soft': {
+          '0%, 100%': { transform: 'scale(0.94)', opacity: '0.55' },
+          '50%': { transform: 'scale(1.04)', opacity: '1' },
+        },
+        'breath-in': {
+          '0%, 45%': { opacity: '1' },
+          '50%, 95%': { opacity: '0' },
+          '100%': { opacity: '1' },
+        },
+        'breath-out': {
+          '0%, 45%': { opacity: '0' },
+          '50%, 95%': { opacity: '1' },
+          '100%': { opacity: '0' },
+        },
+        'spin-slow': { to: { transform: 'rotate(360deg)' } },
+        'fade-up': {
+          from: { opacity: '0', transform: 'translateY(18px)' },
+          to: { opacity: '1', transform: 'none' },
+        },
+      },
+      animation: {
+        breath: 'breath 8s cubic-bezier(0.45,0,0.55,1) infinite',
+        'breath-soft': 'breath-soft 8s cubic-bezier(0.45,0,0.55,1) infinite',
+        'breath-in': 'breath-in 8s linear infinite',
+        'breath-out': 'breath-out 8s linear infinite',
+        'spin-slow': 'spin-slow 60s linear infinite',
+        'fade-up': 'fade-up 1.1s cubic-bezier(0.22,1,0.36,1) both',
       },
       transitionTimingFunction: {
         /* Courbe "respiration" : sortie lente et posée */

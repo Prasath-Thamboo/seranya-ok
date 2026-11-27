@@ -2,6 +2,7 @@
 
 import { Form, Input } from "antd";
 import Image from "next/image";
+import Wordmark from "@/components/ui/Wordmark";
 import { useState } from "react";
 import { FiSend } from "react-icons/fi";
 import { useTranslations } from "next-intl";
@@ -29,36 +30,30 @@ export default function ForgotPasswordPage() {
 
   return (
     <div className="flex h-screen w-full items-center justify-center overflow-hidden bg-page font-sans text-ink">
-      <div className="mx-4 w-full max-w-md rounded-2xl border border-line bg-raised px-8 py-9 shadow-md">
+      <div className="mx-4 w-full max-w-md rounded-[1.75rem] border border-line/70 bg-raised px-8 py-9 shadow-md">
         <div className="mb-6">
-          <Link href="/">
-            <Image
-              src="/logos/seranyaicon.png"
-              alt="Seranya"
-              width={156}
-              height={56}
-              className="mx-auto cursor-pointer transition-opacity hover:opacity-80"
-            />
+          <Link href="/" className="block">
+            <Wordmark className="mx-auto flex w-fit transition-opacity hover:opacity-80" />
           </Link>
         </div>
 
         {sent ? (
           <div className="text-center">
             <div className="mb-4 text-5xl text-accent">✓</div>
-            <h1 className="mb-2 text-center font-serif text-2xl font-medium text-ink">{t("forgotPassword.sentTitle")}</h1>
+            <h1 className="mb-2 text-center font-serif text-2xl font-normal text-ink">{t("forgotPassword.sentTitle")}</h1>
             <p className="mb-8 font-sans text-sm text-ink-soft">
               {t("forgotPassword.sentBody")}
             </p>
             <Link
               href="/auth/login"
-              className="inline-block rounded-full bg-accent px-8 py-3 text-sm font-sans text-ink-invert transition-colors hover:bg-accent-hover"
+              className="inline-block btn-primary transition-colors hover:bg-accent-hover"
             >
               {t("backToLogin")}
             </Link>
           </div>
         ) : (
           <>
-            <h1 className="mb-2 text-center font-serif text-2xl font-medium text-ink">{t("forgotPassword.title")}</h1>
+            <h1 className="mb-2 text-center font-serif text-2xl font-normal text-ink">{t("forgotPassword.title")}</h1>
             <p className="mb-6 text-center font-sans text-sm text-ink-muted">
               {t("forgotPassword.subtitle")}
             </p>

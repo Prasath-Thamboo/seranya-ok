@@ -71,7 +71,7 @@ const CustomModal: React.FC<CustomModalProps> = ({
     >
       <div className={`flex flex-col items-center rounded-2xl p-6 text-center ${getBgColor()}`}>
         <div className="inline-block p-3">{getIcon()}</div>
-        <h2 className="mt-2 font-serif text-lg font-medium text-ink">{title}</h2>
+        <h2 className="mt-2 font-serif text-lg font-normal text-ink">{title}</h2>
         <p className="mt-2 text-sm leading-relaxed text-ink-soft">{subtitle}</p>
         <div className="mt-4 flex w-full items-center gap-2">
           <Button className="flex-1 rounded-full border border-line bg-raised px-4 py-2 text-sm font-medium text-ink-soft hover:text-ink" onClick={onCancel}>

@@ -100,6 +100,120 @@ body {
 }
 
 /* =========================================================================
+   Refonte v2 — langage visuel « souffle »
+   Arches (fenêtre de temple), cercle qui respire, grain papier, typographie
+   éditoriale. Tout reste dans la palette : sauge, ivoire, sable/beige.
+   ========================================================================= */
+
+/* Grain papier très léger sur tout le site : donne de la matière aux aplats
+   ivoire sans alourdir. Ne capte aucun clic. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.17 0 0 0 0 0.14 0 0 0 0 0.11 0 0 0 1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+@layer components {
+  /* ---- Boutons ---- */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 font-sans text-sm font-medium tracking-wide transition-all duration-500 ease-calm;
+  }
+  .btn svg {
+    @apply transition-transform duration-500 ease-calm;
+  }
+  .btn:hover svg {
+    transform: translateX(3px);
+  }
+  .btn-primary {
+    @apply btn bg-accent text-ink-invert shadow-[0_10px_30px_-12px_rgba(92,107,82,0.7)] hover:bg-accent-hover hover:shadow-[0_16px_40px_-14px_rgba(92,107,82,0.8)];
+  }
+  .btn-ghost {
+    @apply btn border border-ink/15 text-ink hover:border-accent hover:bg-accent-soft/60 hover:text-accent;
+  }
+  .btn-light {
+    @apply btn bg-page text-forest hover:bg-white;
+  }
+  .btn-outline-light {
+    @apply btn border border-page/30 text-page hover:border-page/70 hover:bg-page/10;
+  }
+
+  /* ---- Surtitre éditorial : petit trait + capitales espacées ---- */
+  .eyebrow {
+    @apply inline-flex items-center gap-3 font-sans text-[11px] font-medium uppercase tracking-[0.28em] text-accent;
+  }
+  .eyebrow::before {
+    content: "";
+    @apply h-px w-8 bg-current opacity-60;
+  }
+  .eyebrow-center {
+    @apply eyebrow;
+  }
+  .eyebrow-center::after {
+    content: "";
+    @apply h-px w-8 bg-current opacity-60;
+  }
+
+  /* ---- Titres d'affiche ---- */
+  .display {
+    @apply font-serif font-light tracking-[-0.02em] text-ink;
+    font-variation-settings: "SOFT" 100, "opsz" 144;
+  }
+  .display em,
+  .title em {
+    @apply font-serif italic text-accent;
+    font-variation-settings: "SOFT" 100, "opsz" 144;
+  }
+  .title {
+    @apply font-serif text-4xl font-light leading-[1.08] tracking-[-0.015em] text-ink md:text-5xl;
+    font-variation-settings: "SOFT" 100, "opsz" 96;
+  }
+
+  /* ---- Arche : coins hauts en plein cintre, bas légèrement adoucis.
+     --arch-v = demi-largeur / hauteur (37.5% pour un ratio 3:4). ---- */
+  .arch {
+    --arch-v: 37.5%;
+    border-radius: 50% 50% 1.25rem 1.25rem / var(--arch-v) var(--arch-v) 1.25rem 1.25rem;
+    overflow: hidden;
+  }
+  .arch-45 {
+    --arch-v: 40%;
+  }
+
+  /* ---- Carte de contenu ---- */
+  .card {
+    @apply relative flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-line/70 bg-raised transition-all duration-500 ease-calm hover:-translate-y-1 hover:border-line-strong hover:shadow-[0_30px_60px_-30px_rgba(43,36,29,0.25)];
+  }
+
+  /* ---- Pastille / tag ---- */
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-accent/20 bg-accent-soft/70 px-3 py-1 font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-accent;
+  }
+}
+
+/* Le mouvement « respiration » est purement décoratif : coupé si
+   l'utilisateur préfère réduire les animations. */
+@media (prefers-reduced-motion: reduce) {
+  .animate-breath,
+  .animate-breath-soft,
+  .animate-spin-slow {
+    animation: none !important;
+  }
+  .animate-breath-in {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+  .animate-breath-out {
+    animation: none !important;
+    opacity: 0 !important;
+  }
+}
+
+/* =========================================================================
    Compat — classes "néon" de l'ancien thème.
    Conservées (des composants les référencent encore) mais NEUTRALISÉES :
    plus de halo lumineux, plus de pulsation. Nettoyage des call-sites dans

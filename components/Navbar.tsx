@@ -10,7 +10,7 @@ import { fetchCurrentUser } from "@/lib/queries/AuthQueries";
 import { RegisterUserModel } from "@/lib/models/AuthModels";
 import Badge from "@/components/Badge";
 import { Dropdown, Menu } from "antd";
-import { FiLogOut, FiMenu, FiX, FiLogIn, FiUserPlus, FiHome } from "react-icons/fi";
+import { FiLogOut, FiMenu, FiX, FiLogIn, FiUserPlus } from "react-icons/fi";
 import { FaChevronDown } from "react-icons/fa";
 import { useNotification } from "@/components/notifications/NotificationProvider";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
@@ -37,20 +37,6 @@ export default function Navbar() {
 
   const { addNotification } = useNotification();
   const pathname = usePathname();
-
-  // Pages sans hero sombre (fond ivoire clair dès le haut) : le verre dépoli
-  // de la navbar au repos doit y être nettement plus opaque, sinon les
-  // libellés blancs deviennent illisibles tout en haut.
-  const DARK_TOP_ROUTES = [
-    "/contact",
-    "/mentions",
-    "/confidentialite",
-    "/cookies",
-    "/rgpd",
-  ];
-  const darkTop = DARK_TOP_ROUTES.some(
-    (r) => pathname === r || pathname?.startsWith(`${r}/`)
-  );
 
   useEffect(() => {
     const token = getAccessToken();
@@ -127,160 +113,108 @@ export default function Navbar() {
     </Menu>
   );
 
-  // Au repos (haut de page) : verre dépoli, texte clair sur l'imagerie du hero.
-  // Au scroll : voile ivoire feutré, texte encre.
+  // Pilule flottante claire, lisible sur n'importe quel fond (hero photo ou
+  // page ivoire). Au scroll, elle se resserre et s'opacifie légèrement.
   const solid = scrolled || isMenuOpen;
 
-  // Au repos (haut de page) : verre dépoli légèrement sombre façon iOS —
-  // voile encre discret + fort flou + saturation, hairline lumineux.
-  const glassTop =
-    "bg-ink/40 backdrop-blur-xl backdrop-saturate-150 border-b border-white/10 shadow-sm";
+  const isActive = (href: string) =>
+    href === "/" ? pathname === "/" : pathname === href || pathname?.startsWith(`${href}/`);
+  const universActive = UNIVERS_LINKS.some((l) => isActive(l.href));
 
-  const shellClass = isMenuOpen
-    ? "bg-page"
-    : solid
-    ? "bg-page/85 backdrop-blur-md border-b border-line shadow-sm"
-    : darkTop
-    ? "bg-ink/80 backdrop-blur-xl backdrop-saturate-150 border-b border-white/10 shadow-sm"
-    : glassTop;
-
-  const linkClass = `group relative text-sm font-sans tracking-wide transition-colors duration-200 ${
-    solid ? "text-ink hover:text-accent" : "text-white/90 hover:text-white text-shadow-sm"
-  }`;
-
-  // Logo : blanc sur le verre dépoli au repos, vert sur le voile ivoire
-  // (scroll / menu ouvert).
-  const logoSrc = solid ? "/logos/icongreen.png" : "/logos/iconwhite.png";
-
-  const underline =
-    "pointer-events-none absolute -bottom-1 left-0 h-px w-full origin-left scale-x-0 bg-current transition-transform duration-300 ease-calm group-hover:scale-x-100";
+  const linkClass = (active: boolean) =>
+    `relative rounded-full px-4 py-2 text-[13px] font-medium tracking-wide transition-colors duration-300 ${
+      active ? "bg-accent-soft text-accent" : "text-ink-soft hover:bg-sunken/70 hover:text-ink"
+    }`;
 
   return (
-    <nav className={`fixed top-0 w-full z-50 transition-colors duration-300 py-5 px-3 ${shellClass}`}>
-      <div className="max-w-7xl mx-auto px-1 sm:px-2 lg:px-4 flex items-center justify-between h-14">
-        {/* Logo */}
-        <div className="flex-shrink-0 p-1">
-          <Link href="/">
-            <div className={isLoggedIn ? "hidden md:block" : "hidden min-[1074px]:block"}>
-              <Image
-                src={logoSrc}
-                alt="Logo Seranya"
-                width={168}
-                height={64}
-                className={`object-contain max-h-14 transition-opacity ${
-                  solid ? "opacity-100" : "opacity-95"
-                }`}
-              />
-            </div>
-            <div className={isLoggedIn ? "block md:hidden" : "block min-[1074px]:hidden"}>
-              <Image
-                src={logoSrc}
-                alt="Logo Seranya"
-                width={46}
-                height={46}
-                className="object-contain max-h-11"
-              />
-            </div>
-          </Link>
-        </div>
+    <nav className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
+      <div
+        className={`mx-auto flex max-w-6xl items-center justify-between rounded-full border pl-3 pr-2 transition-all duration-500 ease-calm sm:pl-4 ${
+          solid
+            ? "h-14 border-line/80 bg-page/90 shadow-[0_12px_40px_-20px_rgba(43,36,29,0.35)] backdrop-blur-xl"
+            : "h-16 border-white/40 bg-page/70 shadow-[0_8px_30px_-18px_rgba(43,36,29,0.3)] backdrop-blur-xl backdrop-saturate-150"
+        }`}
+      >
+        {/* Logo : icône + nom en serif */}
+        <Link href="/" className="flex flex-shrink-0 items-center" aria-label="Seranya">
+          <Image src="/logos/brand/seranya-logo-horizontal.svg" alt="Seranya" width={141} height={36} unoptimized priority className="h-9 w-auto" />
+        </Link>
 
         {/* Navigation desktop */}
-        <div className={isLoggedIn ? "hidden md:flex space-x-8 items-center" : "hidden min-[1074px]:flex space-x-8 items-center"}>
-          <Link href="/" className={`${linkClass} flex items-center gap-2`}>
-            <FiHome className="w-4 h-4" />
-            <span>{t("home")}</span>
-            <span className={underline} />
+        <div className="hidden items-center gap-1 lg:flex">
+          <Link href="/" className={linkClass(isActive("/"))}>
+            {t("home")}
           </Link>
-
-          <Link href="/posts" className={linkClass}>
-            <span>{t("blog")}</span>
-            <span className={underline} />
+          <Link href="/posts" className={linkClass(isActive("/posts"))}>
+            {t("blog")}
           </Link>
-
           <Dropdown overlay={universSubMenu} trigger={["hover"]} placement="bottom">
-            <button className={`${linkClass} flex items-center gap-1`}>
-              <span>{t("universe")}</span>
-              <FaChevronDown className="w-3 h-3 opacity-70" />
-              <span className={underline} />
+            <button className={`${linkClass(universActive)} flex items-center gap-1.5`}>
+              {t("universe")}
+              <FaChevronDown className="h-2.5 w-2.5 opacity-60" />
             </button>
           </Dropdown>
-
-          <Link href="/contact" className={linkClass}>
-            <span>{t("contact")}</span>
-            <span className={underline} />
+          <Link href="/contact" className={linkClass(isActive("/contact"))}>
+            {t("contact")}
           </Link>
-
-          <Link href="/subscription" className={linkClass}>
-            <span>{t("subscription")}</span>
-            <span className={underline} />
+          <Link href="/subscription" className={linkClass(isActive("/subscription"))}>
+            {t("subscription")}
           </Link>
         </div>
 
         {/* Zone utilisateur desktop */}
-        <div ref={userMenuRef} className={isLoggedIn ? "hidden md:flex items-center space-x-3" : "hidden min-[1074px]:flex items-center space-x-3"}>
-          <LanguageSwitcher solid={solid} />
+        <div ref={userMenuRef} className="hidden items-center gap-2 lg:flex">
+          <LanguageSwitcher solid />
           {isLoggedIn && user ? (
             <Dropdown overlay={menuItems} trigger={["click"]}>
-              <div className="flex items-center cursor-pointer group gap-2">
+              <button className="group flex items-center gap-2 rounded-full py-1 pl-1 pr-3 transition-colors hover:bg-sunken/70">
                 {profileImageUrl ? (
-                  <div className="relative w-9 h-9 rounded-full overflow-hidden ring-1 ring-line">
-                    <Image src={profileImageUrl} alt="Avatar" layout="fill" objectFit="cover" className="rounded-full" />
-                  </div>
+                  <span className="relative h-9 w-9 overflow-hidden rounded-full ring-1 ring-line">
+                    <Image src={profileImageUrl} alt="" fill sizes="36px" className="object-cover" />
+                  </span>
                 ) : (
-                  <div className="relative w-9 h-9 rounded-full overflow-hidden bg-accent-soft flex items-center justify-center">
-                    <span className="text-accent text-sm font-serif">
-                      {user.pseudo.charAt(0).toUpperCase()}
-                    </span>
-                  </div>
+                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-accent text-sm font-serif text-ink-invert">
+                    {user.pseudo.charAt(0).toUpperCase()}
+                  </span>
                 )}
-                <span className={`font-sans text-sm transition-colors ${
-                  solid ? "text-ink group-hover:text-accent" : "text-white/90 group-hover:text-white text-shadow-sm"
-                }`}>
-                  {user.pseudo}
-                </span>
+                <span className="text-[13px] font-medium text-ink">{user.pseudo}</span>
                 {user.role && <Badge role={user.role} />}
-              </div>
+              </button>
             </Dropdown>
           ) : (
             <>
-              <Link href="/auth/login">
-                <button
-                  className={`flex items-center gap-2 rounded-full border px-5 py-2 text-sm font-sans transition-colors duration-200 ${
-                    solid
-                      ? "border-line text-ink hover:border-accent hover:text-accent"
-                      : "border-white/50 text-white hover:bg-white/10"
-                  }`}
-                >
-                  <FiLogIn className="w-4 h-4" />
-                  {t("login")}
-                </button>
+              <Link
+                href="/auth/login"
+                className="rounded-full px-4 py-2 text-[13px] font-medium text-ink-soft transition-colors hover:text-ink"
+              >
+                {t("login")}
               </Link>
-              <Link href="/auth/register">
-                <button className="flex items-center gap-2 rounded-full bg-accent px-5 py-2 text-sm font-sans text-ink-invert transition-colors duration-200 hover:bg-accent-hover">
-                  <FiUserPlus className="w-4 h-4" />
-                  {t("register")}
-                </button>
+              <Link
+                href="/auth/register"
+                className="rounded-full bg-accent px-5 py-2.5 text-[13px] font-medium text-ink-invert transition-colors duration-300 hover:bg-accent-hover"
+              >
+                {t("register")}
               </Link>
             </>
           )}
         </div>
 
         {/* Hamburger mobile */}
-        <div className={isLoggedIn ? "md:hidden z-50" : "min-[1074px]:hidden z-50"}>
+        <div className="z-50 lg:hidden">
           <button
-            className={`transition-colors ${solid ? "text-ink hover:text-accent" : "text-white hover:text-white/80"}`}
+            className="flex h-10 w-10 items-center justify-center rounded-full bg-accent text-ink-invert transition-colors hover:bg-accent-hover"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
             aria-label={isMenuOpen ? t("closeMenu") : t("openMenu")}
           >
-            {isMenuOpen ? <FiX className="w-6 h-6" /> : <FiMenu className="w-6 h-6" />}
+            {isMenuOpen ? <FiX className="h-5 w-5" /> : <FiMenu className="h-5 w-5" />}
           </button>
         </div>
       </div>
 
       {/* Barre de progression de lecture */}
-      <div className={`fixed bottom-0 left-0 w-full h-px bg-line ${isMenuOpen ? "hidden" : ""}`}>
+      <div className={`pointer-events-none fixed left-0 top-0 h-[2px] w-full ${isMenuOpen ? "hidden" : ""}`}>
         <div
-          className="h-full bg-accent/70 transition-all duration-500 ease-calm"
+          className="h-full bg-accent/60 transition-all duration-500 ease-calm"
           style={{ width: `${scrollProgress}%` }}
         />
       </div>
@@ -296,7 +230,7 @@ export default function Navbar() {
           <div className="fixed inset-y-0 right-0 h-full w-full bg-page z-[60] flex flex-col animate-slide-in-right">
             <div className="flex items-center justify-between px-5 py-4 border-b border-line">
               <Link href="/" onClick={() => setIsMenuOpen(false)}>
-                <Image src={logoSrc} alt="Seranya" width={104} height={40} className="object-contain" />
+                <Image src="/logos/brand/seranya-logo-horizontal.svg" alt="Seranya" width={141} height={36} unoptimized className="h-9 w-auto" />
               </Link>
               <button
                 onClick={() => setIsMenuOpen(false)}
@@ -313,9 +247,8 @@ export default function Navbar() {
                   <Link
                     href="/"
                     onClick={() => setIsMenuOpen(false)}
-                    className="flex items-center gap-2 py-3.5 px-3 rounded-lg font-sans text-ink hover:text-accent hover:bg-accent-soft transition-all duration-200 border-b border-line/70"
+                    className="flex items-center gap-2 py-4 px-2 font-serif text-2xl font-light text-ink hover:text-accent transition-colors duration-300 border-b border-line/70"
                   >
-                    <FiHome className="w-4 h-4" />
                     {t("home")}
                   </Link>
                 </li>
@@ -323,7 +256,7 @@ export default function Navbar() {
                   <Link
                     href="/posts"
                     onClick={() => setIsMenuOpen(false)}
-                    className="block py-3.5 px-3 rounded-lg font-sans text-ink hover:text-accent hover:bg-accent-soft transition-all duration-200 border-b border-line/70"
+                    className="block py-4 px-2 font-serif text-2xl font-light text-ink hover:text-accent transition-colors duration-300 border-b border-line/70"
                   >
                     {t("blog")}
                   </Link>
@@ -332,7 +265,7 @@ export default function Navbar() {
                 <li>
                   <button
                     onClick={() => setIsUniversOpen(!isUniversOpen)}
-                    className="w-full flex items-center justify-between py-3.5 px-3 rounded-lg font-sans text-ink hover:text-accent hover:bg-accent-soft transition-all duration-200 border-b border-line/70"
+                    className="w-full flex items-center justify-between py-4 px-2 font-serif text-2xl font-light text-ink hover:text-accent transition-colors duration-300 border-b border-line/70"
                   >
                     {t("universe")}
                     <FaChevronDown className={`w-3 h-3 text-ink-muted transition-transform duration-200 ${isUniversOpen ? "rotate-180" : ""}`} />
@@ -359,7 +292,7 @@ export default function Navbar() {
                   <Link
                     href="/contact"
                     onClick={() => setIsMenuOpen(false)}
-                    className="block py-3.5 px-3 rounded-lg font-sans text-ink hover:text-accent hover:bg-accent-soft transition-all duration-200 border-b border-line/70"
+                    className="block py-4 px-2 font-serif text-2xl font-light text-ink hover:text-accent transition-colors duration-300 border-b border-line/70"
                   >
                     {t("contact")}
                   </Link>
@@ -368,7 +301,7 @@ export default function Navbar() {
                   <Link
                     href="/subscription"
                     onClick={() => setIsMenuOpen(false)}
-                    className="block py-3.5 px-3 rounded-lg font-sans text-ink hover:text-accent hover:bg-accent-soft transition-all duration-200"
+                    className="block py-4 px-2 font-serif text-2xl font-light text-ink hover:text-accent transition-colors duration-300"
                   >
                     {t("subscription")}
                   </Link>

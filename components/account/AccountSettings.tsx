@@ -336,7 +336,7 @@ export default function AccountSettings({ withNavbarOffset = false }: { withNavb
 
               {/* Identité */}
               <div className="sm:pb-1 min-w-0">
-                <h1 className="text-2xl font-serif font-medium text-ink truncate">{user.pseudo}</h1>
+                <h1 className="text-2xl font-serif font-normal text-ink truncate">{user.pseudo}</h1>
                 <div className="flex flex-wrap items-center gap-2 mt-1.5">
                   <span className={`text-xs font-sans px-2.5 py-0.5 rounded-full border ${roleStyles[user.role ?? 'USER']}`}>
                     {user.role}

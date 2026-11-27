@@ -33,12 +33,12 @@ const SubscriptionLock: React.FC<SubscriptionLockProps> = ({
       <span className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-accent-soft text-accent">
         <FiLock className="h-5 w-5" />
       </span>
-      <p className="mb-5 max-w-xs px-4 text-center text-sm text-ink-soft">
+      <p className="mb-5 max-w-xs px-4 text-center font-serif text-lg italic text-ink">
         {message ?? t("defaultMessage")}
       </p>
       <button
         onClick={handleSubscriptionClick}
-        className="rounded-full bg-accent px-6 py-2.5 text-sm font-sans text-ink-invert transition-colors duration-200 hover:bg-accent-hover"
+        className="btn-primary !px-6 !py-2.5"
       >
         {t("subscribe")}
       </button>

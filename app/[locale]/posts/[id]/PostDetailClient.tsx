@@ -14,6 +14,9 @@ import Masonry from "react-masonry-css";
 import { Link } from "@/i18n/navigation";
 import Image from "next/image";
 
+// Typographie française : espace insécable avant « : ; ? ! » (évite une ponctuation seule en début de ligne).
+const frenchSpacing = (text?: string | null) => (text ? text.replace(/ ([:;?!»])/g, " $1") : text);
+
 const PostDetailPage = () => {
   const params = useParams();
   const locale = useLocale();
@@ -90,84 +93,54 @@ const PostDetailPage = () => {
   }
 
   return (
-    <div className="relative min-h-screen w-full bg-page font-sans text-ink">
-      {/* Bannière image */}
-      <div className="relative h-[46vh] min-h-[320px] w-full overflow-hidden bg-sunken">
-        {post?.headerImage && (
-          <Image src={post.headerImage} alt="" fill priority sizes="100vw" style={{ objectFit: "cover" }} />
-        )}
-        <div className="absolute inset-0 bg-gradient-to-b from-black/20 to-transparent" />
-        <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-b from-transparent to-page" />
-      </div>
+    <div className="relative min-h-screen w-full overflow-hidden bg-page font-sans text-ink">
+      <div aria-hidden className="pointer-events-none absolute -right-[20%] -top-[20%] h-[700px] w-[700px] rounded-full bg-beige/60 blur-[120px]" />
 
-      <div className="relative z-10 mx-auto -mt-24 max-w-5xl px-4 sm:px-6 lg:px-8">
-        <div className="lg:flex lg:items-start lg:gap-10">
-          {/* Colonne gauche */}
-          <aside className="lg:w-2/5">
-            <div className="mb-6 overflow-hidden rounded-2xl border border-line bg-raised shadow-md">
-              {loadingPost ? (
-                <Skeleton.Image style={{ width: "100%", height: 260 }} active />
-              ) : post?.headerImage ? (
-                <Image
-                  src={post.headerImage}
-                  alt={`${post.title}`}
-                  width={768}
-                  height={520}
-                  sizes="(max-width: 1024px) 100vw, 40vw"
-                  className="h-auto w-full object-cover"
-                />
-              ) : null}
-            </div>
-
-            <div className="rounded-2xl border border-line bg-raised p-6 shadow-sm">
-              <h2 className="mb-4 font-serif text-lg font-medium text-ink">{t("related")}</h2>
-              {loadingRelatedPosts ? (
-                <Skeleton active paragraph={{ rows: 3 }} />
-              ) : relatedPosts.length > 0 ? (
-                <ul className="space-y-3">
-                  {relatedPosts.map((relatedPost) => (
-                    <li key={relatedPost.id}>
-                      <Link
-                        href={`/posts/${relatedPost.id}`}
-                        className="block text-sm text-ink-soft transition-colors hover:text-accent"
-                      >
-                        {relatedPost.title}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <p className="text-sm italic text-ink-muted">{t("noRelated")}</p>
+      <div className="relative z-10 mx-auto max-w-6xl px-5 pb-10 pt-36 sm:px-6 md:pt-44">
+        {/* En-tête éditorial */}
+        {loadingPost ? (
+          <Skeleton active paragraph={{ rows: 4 }} />
+        ) : (
+          <header className="mx-auto max-w-3xl text-center">
+            <Link href="/posts" className="eyebrow-center mb-8 transition-opacity hover:opacity-70">
+              {t("backToPosts")}
+            </Link>
+            <div className="mb-6 flex justify-center gap-2">
+              <Badge role={post?.type || "DEFAULT"} />
+              {isPrivileged && post?.publishedAt && new Date(post.publishedAt) > new Date() && (
+                <Badge type={t("scheduled", { date: new Date(post.publishedAt).toLocaleDateString(locale) })} />
               )}
             </div>
-          </aside>
+            <h1 className="display text-balance text-4xl leading-[1.04] sm:text-5xl md:text-6xl">{frenchSpacing(post?.title)}</h1>
+            {post?.subtitle && (
+              <p className="mx-auto mt-6 max-w-2xl font-serif text-xl font-light italic text-ink-soft sm:text-2xl">
+                {frenchSpacing(post.subtitle)}
+              </p>
+            )}
+            {post?.createdAt && (
+              <p className="mt-6 text-xs uppercase tracking-[0.24em] text-ink-muted">
+                {new Date(post.createdAt).toLocaleDateString(locale, { day: "numeric", month: "long", year: "numeric" })}
+              </p>
+            )}
+          </header>
+        )}
 
-          {/* Colonne contenu */}
-          <div className="mt-8 lg:mt-0 lg:w-3/5">
-            {loadingPost ? (
-              <Skeleton active paragraph={{ rows: 6 }} />
-            ) : (
-              <article className="mx-auto max-w-2xl">
-                <header className="mb-8 text-center lg:text-left">
-                  <h1 className="font-serif text-3xl font-medium leading-tight text-ink sm:text-4xl md:text-5xl">
-                    {post?.title}
-                  </h1>
-                  <div className="mt-3 flex justify-center gap-2 lg:justify-start">
-                    <Badge role={post?.type || "DEFAULT"} />
-                    {isPrivileged && post?.publishedAt && new Date(post.publishedAt) > new Date() && (
-                      <Badge type={t("scheduled", { date: new Date(post.publishedAt).toLocaleDateString(locale) })} />
-                    )}
-                  </div>
-                  {post?.subtitle && (
-                    <p className="mt-4 font-serif text-xl text-ink-soft sm:text-2xl">{post.subtitle}</p>
-                  )}
-                </header>
+        {post?.headerImage && (
+          <div className="relative mx-auto mt-14 aspect-[16/8] max-w-5xl overflow-hidden rounded-t-[999px] rounded-b-[2rem] shadow-[0_40px_80px_-40px_rgba(43,36,29,0.5)]">
+            <Image src={post.headerImage} alt="" fill priority sizes="(min-width: 1024px) 1024px, 100vw" className="object-cover" />
+          </div>
+        )}
 
+        <div className="mx-auto mt-16 max-w-2xl">
+          {loadingPost ? (
+            <Skeleton active paragraph={{ rows: 6 }} />
+          ) : (
+              <article>
                 {loadingUser ? (
                   <Skeleton active paragraph={{ rows: 5 }} />
                 ) : hasFullAccess ? (
                   <div
-                    className="text-base leading-relaxed text-ink-soft [&_a]:text-accent [&_h2]:mt-8 [&_h2]:font-serif [&_h2]:text-ink [&_h3]:mt-6 [&_h3]:font-serif [&_h3]:text-ink [&_p]:mb-4"
+                    className="text-lg leading-[1.8] text-ink-soft [&>p:first-child]:first-letter:float-left [&>p:first-child]:first-letter:mr-3 [&>p:first-child]:first-letter:font-serif [&>p:first-child]:first-letter:text-7xl [&>p:first-child]:first-letter:font-light [&>p:first-child]:first-letter:leading-[0.8] [&>p:first-child]:first-letter:text-accent [&_a]:text-accent [&_a]:underline [&_a]:underline-offset-4 [&_blockquote]:my-8 [&_blockquote]:border-l-2 [&_blockquote]:border-accent [&_blockquote]:pl-6 [&_blockquote]:font-serif [&_blockquote]:text-2xl [&_blockquote]:italic [&_blockquote]:text-ink [&_h2]:mb-4 [&_h2]:mt-12 [&_h2]:font-serif [&_h2]:text-3xl [&_h2]:font-light [&_h2]:text-ink [&_h3]:mb-3 [&_h3]:mt-8 [&_h3]:font-serif [&_h3]:text-2xl [&_h3]:font-normal [&_h3]:text-ink [&_li]:mb-2 [&_ol]:mb-6 [&_ol]:list-decimal [&_ol]:pl-6 [&_p]:mb-6 [&_ul]:mb-6 [&_ul]:list-disc [&_ul]:pl-6"
                     dangerouslySetInnerHTML={{ __html: post?.content || t("notFound") }}
                   />
                 ) : (
@@ -181,7 +154,7 @@ const PostDetailPage = () => {
 
                 {post?.gallery && post.gallery.length > 0 && (
                   <div className="mt-12">
-                    <h2 className="mb-8 font-serif text-2xl font-medium text-ink">{t("gallery")}</h2>
+                    <h2 className="mb-8 font-serif text-2xl font-normal text-ink">{t("gallery")}</h2>
                     <Masonry
                       breakpointCols={{ default: 3, 1100: 2, 700: 1 }}
                       className="-ml-4 flex w-auto"
@@ -201,11 +174,41 @@ const PostDetailPage = () => {
                   </div>
                 )}
               </article>
-            )}
-            {post && <CommentSection postId={post.id} />}
-          </div>
+          )}
+          {post && <CommentSection postId={post.id} />}
         </div>
       </div>
+
+      {/* Articles similaires */}
+      {(loadingRelatedPosts || relatedPosts.length > 0) && (
+        <section className="relative z-10 mt-16 bg-sunken px-6 py-24">
+          <div className="mx-auto max-w-6xl">
+            <p className="eyebrow mb-6">{t("related")}</p>
+            {loadingRelatedPosts ? (
+              <Skeleton active paragraph={{ rows: 3 }} />
+            ) : (
+              <ul className="divide-y divide-line border-y border-line">
+                {relatedPosts.map((relatedPost, i) => (
+                  <li key={relatedPost.id}>
+                    <Link
+                      href={`/posts/${relatedPost.id}`}
+                      className="group flex items-center gap-6 py-7 transition-colors"
+                    >
+                      <span className="font-serif text-2xl font-light italic text-accent/40">{String(i + 1).padStart(2, "0")}</span>
+                      <span className="flex-1 font-serif text-2xl font-light text-ink transition-colors duration-500 group-hover:text-accent md:text-3xl">
+                        {relatedPost.title}
+                      </span>
+                      <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full border border-line-strong text-ink-soft transition-all duration-500 group-hover:border-accent group-hover:bg-accent group-hover:text-ink-invert">
+                        →
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </section>
+      )}
     </div>
   );
 };

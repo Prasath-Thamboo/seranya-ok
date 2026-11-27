@@ -93,7 +93,7 @@ export default function CommentSection({ postId, unitId, classId, tutorialId }: 
     <section className="mt-16 border-t border-line pt-10">
       <div className="mb-8 flex items-center gap-3">
         <FiMessageCircle className="h-5 w-5 text-accent" />
-        <h2 className="font-serif text-xl font-medium text-ink">
+        <h2 className="font-serif text-xl font-normal text-ink">
           {t("heading")}
           {comments.length > 0 && (
             <span className="ml-2 text-sm font-sans text-ink-muted">({comments.length})</span>
@@ -103,7 +103,7 @@ export default function CommentSection({ postId, unitId, classId, tutorialId }: 
 
       {/* Zone de saisie */}
       {isLoggedIn ? (
-        <div className="mb-8 rounded-2xl border border-line bg-raised p-4 shadow-sm">
+        <div className="mb-8 rounded-[1.75rem] border border-line/70 bg-raised p-4 shadow-sm">
           <textarea
             value={newContent}
             onChange={(e) => setNewContent(e.target.value)}
@@ -155,7 +155,7 @@ export default function CommentSection({ postId, unitId, classId, tutorialId }: 
       ) : (
         <ul className="space-y-4">
           {comments.map((comment) => (
-            <li key={comment.id} className="rounded-2xl border border-line bg-raised p-4 shadow-sm">
+            <li key={comment.id} className="rounded-[1.75rem] border border-line/70 bg-raised p-4 shadow-sm">
               <div className="mb-3 flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-accent-soft">

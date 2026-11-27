@@ -72,10 +72,10 @@ const TutorielsPage: React.FC = () => {
       />
 
       <div id="tutoriels-section" className="relative z-10 mx-auto max-w-7xl px-6 py-20">
-        <p className="mb-3 text-center text-xs font-sans uppercase tracking-[0.22em] text-accent">
+        <p className="mb-3 text-center text-[11px] font-medium font-sans uppercase tracking-[0.28em] text-accent">
           {t('eyebrow')}
         </p>
-        <h2 className="mb-12 text-center font-serif text-3xl font-medium text-ink md:text-4xl">
+        <h2 className="mb-12 text-center font-serif text-3xl font-light tracking-[-0.015em] text-ink md:text-5xl">
           {t('sectionTitle')}
         </h2>
 
@@ -88,7 +88,7 @@ const TutorielsPage: React.FC = () => {
             {tutorials.map((tutorial) => (
               <div
                 key={tutorial.id}
-                className="flex flex-col overflow-hidden rounded-2xl border border-line bg-raised shadow-sm transition-all duration-300 ease-calm hover:-translate-y-0.5 hover:shadow-md"
+                className="flex flex-col overflow-hidden rounded-[1.75rem] border border-line/70 bg-raised shadow-sm transition-all duration-500 ease-calm hover:-translate-y-1 hover:border-line-strong hover:shadow-[0_30px_60px_-30px_rgba(43,36,29,0.25)]"
               >
                 <div className="relative w-full bg-sunken" style={{ paddingBottom: '56.25%' }}>
                   {hasFullAccess && tutorial.videoUrl ? (
@@ -104,7 +104,7 @@ const TutorielsPage: React.FC = () => {
                   )}
                 </div>
                 <div className="flex flex-grow flex-col p-5">
-                  <h3 className="mb-2 font-serif text-lg font-medium text-ink">{tutorial.title}</h3>
+                  <h3 className="mb-2 font-serif text-lg font-normal text-ink">{tutorial.title}</h3>
                   {tutorial.description && (
                     <p className="flex-grow text-sm leading-relaxed text-ink-soft">{tutorial.description}</p>
                   )}

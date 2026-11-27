@@ -89,10 +89,10 @@ const PostsPage: React.FC = () => {
 
       {/* Section des articles */}
       <div id="posts-section" className="relative z-10 mx-auto max-w-6xl px-6 py-20">
-        <p className="mb-3 text-center text-xs font-sans uppercase tracking-[0.22em] text-accent">
+        <p className="mb-3 text-center text-[11px] font-medium font-sans uppercase tracking-[0.28em] text-accent">
           {t('eyebrow')}
         </p>
-        <h2 className="mb-12 text-center font-serif text-3xl font-medium text-ink md:text-4xl">
+        <h2 className="mb-12 text-center font-serif text-3xl font-light tracking-[-0.015em] text-ink md:text-5xl">
           {t('sectionTitle')}
         </h2>
         <div className="grid gap-8 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3">

@@ -2,6 +2,7 @@
 
 import { Form, Input, Checkbox } from "antd";
 import Image from "next/image";
+import Wordmark from "@/components/ui/Wordmark";
 import { CgLogIn } from "react-icons/cg";
 import { useTranslations } from "next-intl";
 import { Link, useRouter } from "@/i18n/navigation";
@@ -70,20 +71,14 @@ export default function LoginPage() {
 
       {/* Formulaire */}
       <div className="relative z-10 flex flex-1 items-center justify-center overflow-y-auto px-4 py-10 lg:w-1/3 lg:flex-shrink-0 lg:bg-page">
-        <div className="mx-4 w-full max-w-sm rounded-2xl border border-line bg-raised px-8 py-9 shadow-md lg:mx-0 lg:border-0 lg:bg-transparent lg:shadow-none">
+        <div className="mx-4 w-full max-w-sm rounded-[1.75rem] border border-line/70 bg-raised px-8 py-9 shadow-md lg:mx-0 lg:border-0 lg:bg-transparent lg:shadow-none">
           <div className="mb-5">
-            <Link href="/">
-              <Image
-                src="/logos/seranyaicon.png"
-                alt="Seranya"
-                width={172}
-                height={62}
-                className="mx-auto cursor-pointer transition-opacity hover:opacity-80"
-              />
+            <Link href="/" className="block">
+              <Wordmark className="mx-auto flex w-fit transition-opacity hover:opacity-80" />
             </Link>
           </div>
 
-          <h1 className="mb-2 text-center font-serif text-3xl font-medium text-ink">{t("login.title")}</h1>
+          <h1 className="mb-2 text-center font-serif text-3xl md:text-4xl font-light tracking-[-0.015em] text-ink">{t("login.title")}</h1>
           <p className="mb-6 text-center font-sans text-sm text-ink-muted">{t("login.subtitle")}</p>
 
           <Form

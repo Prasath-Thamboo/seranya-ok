@@ -7,7 +7,8 @@ export default function MiniLoader() {
   return (
     <div className="flex h-full items-center justify-center">
       <Image
-        src="/logos/seranyaicon.png"
+        src="/logos/brand/seranya-icon-sage.svg"
+        unoptimized
         alt="Chargement"
         width={44}
         height={44}

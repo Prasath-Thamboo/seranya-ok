@@ -45,31 +45,32 @@ export default function StatsCounters({
   }, []);
 
   const allStats = [
-    { icon: <LuBookOpen className="w-6 h-6" />, label: t("posts"), value: postCount, href: "/posts" },
-    { icon: <LuSparkles className="w-6 h-6" />, label: t("tutorials"), value: tutorialCount, href: "/tutoriels" },
-    { icon: <LuLibrary className="w-6 h-6" />, label: t("definitions"), value: definitionCount, href: "/encyclopedie" },
+    { icon: <LuBookOpen className="h-3.5 w-3.5" />, label: t("posts"), value: postCount, href: "/posts" },
+    { icon: <LuSparkles className="h-3.5 w-3.5" />, label: t("tutorials"), value: tutorialCount, href: "/tutoriels" },
+    { icon: <LuLibrary className="h-3.5 w-3.5" />, label: t("definitions"), value: definitionCount, href: "/encyclopedie" },
   ];
   // Jamais de compteur à 0 ou indisponible : ça donne l'impression d'un site vide.
   const stats = allStats.filter((s) => (s.value ?? 0) > 0);
   if (stats.length === 0) return null;
 
-  const cols = { 1: "md:grid-cols-1 max-w-sm mx-auto", 2: "md:grid-cols-2 max-w-3xl mx-auto", 3: "md:grid-cols-3" }[
-    stats.length as 1 | 2 | 3
-  ];
-
   return (
-    <div className={`grid grid-cols-1 gap-6 ${cols}`}>
+    <div className="grid grid-cols-1 divide-y divide-line sm:grid-flow-col sm:auto-cols-fr sm:divide-x sm:divide-y-0">
       {stats.map((stat) => (
         <Link
           key={stat.label}
           href={stat.href}
-          className="flex flex-col items-center gap-3 p-8 rounded-2xl border border-line bg-raised shadow-sm transition-all duration-300 ease-calm hover:-translate-y-0.5 hover:shadow-md"
+          className="group flex flex-col items-center gap-2 px-6 py-8 text-center sm:py-4"
         >
-          <div className="text-accent">{stat.icon}</div>
-          <span className="text-5xl font-serif font-medium text-ink">
+          <span
+            className="font-serif text-6xl font-light tracking-tight text-ink transition-colors duration-500 group-hover:text-accent md:text-7xl"
+            style={{ fontVariationSettings: '"SOFT" 100, "opsz" 144' }}
+          >
             <Counter value={stat.value ?? 0} />
           </span>
-          <span className="text-ink-muted font-sans uppercase text-xs tracking-[0.18em]">{stat.label}</span>
+          <span className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.24em] text-ink-muted">
+            <span className="text-accent">{stat.icon}</span>
+            {stat.label}
+          </span>
         </Link>
       ))}
     </div>

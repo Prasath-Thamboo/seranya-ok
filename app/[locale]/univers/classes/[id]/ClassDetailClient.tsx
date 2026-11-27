@@ -117,7 +117,7 @@ const ClassDetailPage = () => {
             <Skeleton active paragraph={{ rows: 2 }} title={{ width: 280 }} />
           ) : (
             <>
-              <h1 className="font-serif text-4xl font-medium text-white text-shadow-sm sm:text-5xl lg:text-6xl">
+              <h1 className="font-serif text-4xl font-light tracking-[-0.015em] text-white text-shadow-sm sm:text-5xl lg:text-6xl">
                 {classe?.title}
               </h1>
               {classe?.subtitle && (
@@ -164,7 +164,7 @@ const ClassDetailPage = () => {
       <div className="mx-auto mt-16 max-w-6xl px-6 lg:flex lg:items-start lg:gap-10">
         {/* Sidebar */}
         <aside className="lg:sticky lg:top-24 lg:w-1/4">
-          <div className="rounded-2xl border border-line bg-raised p-6 shadow-sm">
+          <div className="rounded-[1.75rem] border border-line/70 bg-raised p-6 shadow-sm">
             <div className="flex flex-col items-center gap-4">
               {loadingClasse ? (
                 <Skeleton.Avatar active size={96} shape="circle" />
@@ -183,7 +183,7 @@ const ClassDetailPage = () => {
                   />
                 </div>
               )}
-              <h2 className="font-serif text-lg font-medium text-ink">{classe?.title}</h2>
+              <h2 className="font-serif text-lg font-normal text-ink">{classe?.title}</h2>
             </div>
 
             <nav className="mt-8">
@@ -229,7 +229,7 @@ const ClassDetailPage = () => {
                           preview={false}
                         />
                       </div>
-                      <h3 className="font-serif text-sm font-medium text-ink">{ru.title}</h3>
+                      <h3 className="font-serif text-sm font-normal text-ink">{ru.title}</h3>
                     </div>
                   </Link>
                 ))}
@@ -242,12 +242,12 @@ const ClassDetailPage = () => {
         <div className={`mt-10 lg:mt-0 lg:w-3/4 transition-opacity duration-500 ${showContent ? "opacity-100" : "opacity-0"}`}>
           {activeSection === "biographie" && (
             <section className="mx-auto max-w-3xl">
-              <h2 className="mb-8 font-serif text-3xl font-medium text-ink">{t("biography")}</h2>
+              <h2 className="mb-8 font-serif text-3xl md:text-4xl font-light tracking-[-0.015em] text-ink">{t("biography")}</h2>
               {loadingClasse ? (
                 <Skeleton active paragraph={{ rows: 6 }} />
               ) : (
                 <div
-                  className="text-lg leading-relaxed text-ink-soft first-letter:float-left first-letter:mr-3 first-letter:font-serif first-letter:text-7xl first-letter:font-medium first-letter:text-ink [&_p]:mb-4"
+                  className="text-lg leading-relaxed text-ink-soft first-letter:float-left first-letter:mr-3 first-letter:font-serif first-letter:text-7xl first-letter:font-light tracking-[-0.015em] first-letter:text-ink [&_p]:mb-4"
                   dangerouslySetInnerHTML={{ __html: classe?.bio || `<p>${t("noBiography")}</p>` }}
                 />
               )}
@@ -256,7 +256,7 @@ const ClassDetailPage = () => {
 
           {activeSection === "galerie" && (
             <section className="mx-auto max-w-3xl">
-              <h2 className="mb-8 font-serif text-3xl font-medium text-ink">{t("gallery")}</h2>
+              <h2 className="mb-8 font-serif text-3xl md:text-4xl font-light tracking-[-0.015em] text-ink">{t("gallery")}</h2>
               <Masonry breakpointCols={{ default: 3, 1100: 2, 700: 1 }} className="-ml-4 flex w-auto" columnClassName="pl-4">
                 {classe?.gallery && classe.gallery.length > 0 ? (
                   classe.gallery.map((imgUrl, index) => (
@@ -280,7 +280,7 @@ const ClassDetailPage = () => {
 
           {activeSection === "nouvelles" && (
             <section className="mx-auto max-w-3xl">
-              <h2 className="mb-8 font-serif text-3xl font-medium text-ink">{t("news")}</h2>
+              <h2 className="mb-8 font-serif text-3xl md:text-4xl font-light tracking-[-0.015em] text-ink">{t("news")}</h2>
               {loadingUser || loadingClasse ? (
                 <Skeleton active paragraph={{ rows: 4 }} />
               ) : !isSubscribed ? (
@@ -289,7 +289,7 @@ const ClassDetailPage = () => {
                 </div>
               ) : classe?.story ? (
                 <div
-                  className="text-lg leading-relaxed text-ink-soft first-letter:float-left first-letter:mr-3 first-letter:font-serif first-letter:text-7xl first-letter:font-medium first-letter:text-ink [&_p]:mb-4"
+                  className="text-lg leading-relaxed text-ink-soft first-letter:float-left first-letter:mr-3 first-letter:font-serif first-letter:text-7xl first-letter:font-light tracking-[-0.015em] first-letter:text-ink [&_p]:mb-4"
                   dangerouslySetInnerHTML={{ __html: classe.story }}
                 />
               ) : (

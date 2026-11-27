@@ -37,7 +37,15 @@
     "hero": {
       "subtitle": "Yoga and meditation for beginners, in a universe that makes you want to practice. No experience needed: we take it step by step, together.",
       "join": "Create my free account",
-      "start": "Start gently"
+      "start": "Start gently",
+      "eyebrow": "Yoga & meditation for beginners",
+      "titleA": "Breathe,",
+      "titleB": "learn,",
+      "titleC": "awaken.",
+      "breatheIn": "Breathe in",
+      "breatheOut": "Breathe out",
+      "breathHint": "Follow the circle for one full breath.",
+      "ring": "yoga · meditation · breath · serenity · "
     },
     "how": {
       "eyebrow": "Getting started",
@@ -315,7 +323,11 @@
     "cookies": "Cookies",
     "myData": "My data",
     "rights": "© {year} Seranya. All rights reserved.",
-    "tagline": "A space to breathe."
+    "tagline": "A space to breathe.",
+    "blurb": "Yoga and meditation for beginners, in a universe that makes you want to practise.",
+    "explore": "Explore",
+    "info": "Information",
+    "follow": "Follow"
   },
   "cookieConsent": {
     "title": "Cookie consent",

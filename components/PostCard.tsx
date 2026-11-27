@@ -6,7 +6,8 @@ import React from 'react';
 import Image from 'next/image';
 import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
-import { FiBookOpen, FiArrowRight } from 'react-icons/fi';
+import { FiArrowRight } from 'react-icons/fi';
+import { LotusMark } from '@/components/ui/Breath';
 import { PostModel } from '@/lib/models/PostModels';
 import Badge from '@/components/Badge';
 
@@ -24,9 +25,9 @@ const PostCard: React.FC<PostCardProps> = ({ post, isPrivileged }) => {
   return (
     <Link
       href={`/posts/${post.id}`}
-      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-raised shadow-sm transition-all duration-300 ease-calm hover:-translate-y-0.5 hover:shadow-md"
+      className="group flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-line/70 bg-raised shadow-sm transition-all duration-500 ease-calm hover:-translate-y-1 hover:border-line-strong hover:shadow-[0_30px_60px_-30px_rgba(43,36,29,0.25)]"
     >
-      <div className="relative h-48 w-full overflow-hidden bg-sunken">
+      <div className="relative m-2 mb-0 h-52 overflow-hidden rounded-[1.4rem] bg-sunken">
         {post.headerImage ? (
           <Image
             src={post.headerImage}
@@ -36,13 +37,16 @@ const PostCard: React.FC<PostCardProps> = ({ post, isPrivileged }) => {
             className="object-cover transition-transform duration-500 ease-calm group-hover:scale-[1.03]"
           />
         ) : (
-          <div className="flex h-full w-full items-center justify-center">
-            <FiBookOpen className="text-5xl text-ink-muted" />
+          <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-gradient-to-br from-beige-soft via-sunken to-accent-soft">
+            <span aria-hidden className="absolute -bottom-10 -right-6 font-serif text-[9rem] font-light italic leading-none text-accent/10">
+              {post.title.charAt(0)}
+            </span>
+            <LotusMark className="h-10 w-20 text-accent/50 transition-transform duration-700 ease-calm group-hover:scale-110" />
           </div>
         )}
       </div>
 
-      <div className="flex flex-1 flex-col p-6">
+      <div className="flex flex-1 flex-col p-7">
         {isScheduled && (
           <div className="mb-3">
             <Badge
@@ -54,7 +58,7 @@ const PostCard: React.FC<PostCardProps> = ({ post, isPrivileged }) => {
             />
           </div>
         )}
-        <h2 className="mb-2 font-serif text-xl font-medium text-ink">{post.title}</h2>
+        <h2 className="mb-3 font-serif text-2xl font-normal leading-snug text-ink transition-colors duration-500 group-hover:text-accent">{post.title}</h2>
         <p className="mb-5 flex-1 text-sm leading-relaxed text-ink-soft line-clamp-3">
           {post.intro}
         </p>

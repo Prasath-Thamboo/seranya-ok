@@ -450,7 +450,7 @@ function Table({ data, columns, createButtonText, createUrl, onDelete, baseRoute
     <div className="flex flex-col gap-4 font-sans w-full">
       {/* Barre de contrôle */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-        <h2 className="text-xl font-serif font-medium text-ink">
+        <h2 className="text-xl font-serif font-normal text-ink">
           Liste des {itemType.charAt(0).toUpperCase() + itemType.slice(1)}s
         </h2>
         <div className="flex flex-col sm:flex-row gap-2 sm:items-center">

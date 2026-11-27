@@ -64,10 +64,10 @@ export default function ContactPage() {
           animate="visible"
           variants={{ visible: { transition: { staggerChildren: 0.15 } } }}
         >
-          <motion.p variants={fadeUp} className="mb-3 text-xs font-sans uppercase tracking-[0.22em] text-accent">
+          <motion.p variants={fadeUp} className="mb-3 text-[11px] font-medium font-sans uppercase tracking-[0.28em] text-accent">
             {t('eyebrow')}
           </motion.p>
-          <motion.h1 variants={fadeUp} className="mb-6 font-serif text-4xl font-medium leading-tight text-ink lg:text-5xl">
+          <motion.h1 variants={fadeUp} className="mb-6 font-serif text-4xl font-light tracking-[-0.015em] leading-tight text-ink lg:text-5xl">
             {t('title')}
           </motion.h1>
           <motion.p variants={fadeUp} className="mb-12 max-w-sm text-base leading-relaxed text-ink-soft">
@@ -100,7 +100,7 @@ export default function ContactPage() {
           variants={{ visible: { transition: { staggerChildren: 0.1 } } }}
         >
           <div className="w-full max-w-lg">
-            <motion.h2 variants={fadeUp} className="mb-8 font-serif text-2xl font-medium text-ink">
+            <motion.h2 variants={fadeUp} className="mb-8 font-serif text-2xl font-normal text-ink">
               {t('formTitle')}
             </motion.h2>
 

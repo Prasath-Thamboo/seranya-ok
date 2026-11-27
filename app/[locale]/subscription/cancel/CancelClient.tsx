@@ -13,7 +13,7 @@ export default function CancelClient() {
           <LuXCircle className="h-8 w-8" />
         </span>
 
-        <h1 className="mb-4 font-serif text-3xl font-medium text-ink md:text-4xl">{t("title")}</h1>
+        <h1 className="mb-4 font-serif text-3xl font-light tracking-[-0.015em] text-ink md:text-5xl">{t("title")}</h1>
 
         <p className="mb-10 leading-relaxed text-ink-soft">
           {t("text")}

@@ -37,7 +37,15 @@
     "hero": {
       "subtitle": "Le yoga et la méditation pour débutants, dans un univers qui donne envie de pratiquer. Aucune expérience requise : on avance ensemble, pas à pas.",
       "join": "Créer mon compte gratuit",
-      "start": "Commencer en douceur"
+      "start": "Commencer en douceur",
+      "eyebrow": "Yoga & méditation pour débutants",
+      "titleA": "Respirer,",
+      "titleB": "apprendre,",
+      "titleC": "s’éveiller.",
+      "breatheIn": "Inspirez",
+      "breatheOut": "Expirez",
+      "breathHint": "Suivez le cercle, le temps d’une respiration.",
+      "ring": "yoga · méditation · souffle · sérénité · "
     },
     "how": {
       "eyebrow": "Pour bien démarrer",
@@ -125,7 +133,7 @@
     },
     "footerCta": {
       "titleLoggedIn": "Continuez l'exploration",
-      "titleGuest": "Prêt à faire le premier pas ?",
+      "titleGuest": "Prêt à faire le premier pas ?",
       "subSubscribed": "Merci pour votre soutien. Profitez de tout le contenu exclusif Seranya.",
       "subDefault": "Créez votre compte gratuitement et commencez à votre rythme, sans pression.",
       "createAccount": "Créer un compte",
@@ -137,7 +145,7 @@
   "contact": {
     "eyebrow": "Contact",
     "title": "Parlons-nous",
-    "intro": "Un problème technique, une question sur l'univers Seranya, ou simplement une idée à partager ? Nous vous répondrons dans les plus brefs délais.",
+    "intro": "Un problème technique, une question sur l'univers Seranya, ou simplement une idée à partager ? Nous vous répondrons dans les plus brefs délais.",
     "emailInfoLabel": "Email",
     "responseLabel": "Réponse",
     "responseValue": "Sous 24 heures",
@@ -145,14 +153,14 @@
     "emailLabel": "Email",
     "emailPlaceholder": "votre@email.com",
     "subjectLabel": "Sujet",
-    "subjectPlaceholder": "De quoi s'agit-il ?",
+    "subjectPlaceholder": "De quoi s'agit-il ?",
     "messageLabel": "Message",
     "messagePlaceholder": "Décrivez votre question ou votre message…",
     "required": "Requis",
     "emailInvalid": "Email invalide",
     "submit": "Envoyer",
     "submitting": "Envoi…",
-    "success": "Votre message a été envoyé avec succès !",
+    "success": "Votre message a été envoyé avec succès !",
     "error": "Erreur lors de l'envoi du message."
   },
   "tutorials": {
@@ -197,7 +205,7 @@
     "eyebrow": "Le pouvoir du yoga",
     "heroTitle": "Éveil",
     "heroContent": "Pourquoi le yoga transforme durablement le corps et l'esprit — et comment il peut changer votre quotidien, dès la première respiration.",
-    "introTitle": "Pourquoi pratiquer le yoga ?",
+    "introTitle": "Pourquoi pratiquer le yoga ?",
     "introP1": "Le yoga n'est pas qu'une simple discipline physique : c'est un art de vivre millénaire qui unit le corps, le souffle et l'esprit. Chaque posture, chaque respiration est une invitation à ralentir et à se reconnecter à soi-même.",
     "introP2": "Accessible à tous, quel que soit l'âge ou le niveau, le yoga s'adapte à chacun. Il ne s'agit pas de performance, mais d'une pratique progressive dont les effets se ressentent dès les premières séances — et s'approfondissent avec le temps.",
     "introP3": "Que vous cherchiez à soulager des tensions physiques, à apaiser un mental agité ou simplement à vous offrir un moment rien qu'à vous, le yoga a quelque chose à vous apporter.",
@@ -241,8 +249,8 @@
         ]
       }
     ],
-    "quote": "« Le yoga ne consiste pas à toucher ses orteils, il consiste à ce que l'on apprend en chemin. »",
-    "ctaTitle": "Prêt à commencer ?",
+    "quote": "« Le yoga ne consiste pas à toucher ses orteils, il consiste à ce que l'on apprend en chemin. »",
+    "ctaTitle": "Prêt à commencer ?",
     "ctaText": "Découvrez nos tutoriels vidéo pour débuter votre pratique du yoga, quel que soit votre niveau.",
     "ctaButton1": "Voir les tutoriels",
     "ctaButton2": "Créer un compte"
@@ -278,7 +286,7 @@
     "emailInvalid": "Email invalide",
     "submit": "Envoyer ma demande",
     "submitting": "Envoi…",
-    "success": "Votre demande a été envoyée avec succès ! Un email de confirmation vous a été adressé.",
+    "success": "Votre demande a été envoyée avec succès ! Un email de confirmation vous a été adressé.",
     "error": "Erreur lors de l'envoi de votre demande.",
     "types": {
       "access": "Accès à mes données",
@@ -315,7 +323,11 @@
     "cookies": "Cookies",
     "myData": "Mes données",
     "rights": "© {year} Seranya. Tous droits réservés.",
-    "tagline": "Un espace pour respirer."
+    "tagline": "Un espace pour respirer.",
+    "blurb": "Le yoga et la méditation pour débutants, dans un univers qui donne envie de pratiquer.",
+    "explore": "Explorer",
+    "info": "Informations",
+    "follow": "Suivre"
   },
   "cookieConsent": {
     "title": "Consentement aux cookies",
@@ -368,7 +380,7 @@
       }
     },
     "benefits": {
-      "heading": "Pourquoi rejoindre la communauté ?",
+      "heading": "Pourquoi rejoindre la communauté ?",
       "curated": {
         "title": "Contenu curé",
         "desc": "Articles, guides et pratiques issus des traditions du yoga et de la méditation bouddhiste."
@@ -387,7 +399,7 @@
       }
     },
     "finalCta": {
-      "question": "Des questions avant de vous lancer ?",
+      "question": "Des questions avant de vous lancer ?",
       "link": "Contactez-nous →"
     },
     "notifications": {
@@ -407,15 +419,15 @@
     "login": {
       "title": "Connexion",
       "subtitle": "Bienvenue dans votre espace",
-      "emailRequired": "Veuillez entrer votre email !",
-      "passwordRequired": "Veuillez entrer votre mot de passe !",
+      "emailRequired": "Veuillez entrer votre email !",
+      "passwordRequired": "Veuillez entrer votre mot de passe !",
       "rememberMe": "Se souvenir de moi",
-      "forgotPassword": "Mot de passe oublié ?",
+      "forgotPassword": "Mot de passe oublié ?",
       "submit": "Connexion",
       "submitting": "Connexion…",
-      "noAccount": "Pas encore de compte ?",
+      "noAccount": "Pas encore de compte ?",
       "createAccount": "Créer un compte",
-      "success": "Connexion réussie !",
+      "success": "Connexion réussie !",
       "error": "Erreur lors de la connexion. Veuillez vérifier vos identifiants."
     },
     "register": {
@@ -427,7 +439,7 @@
       "genericError": "Inscription échouée. Veuillez réessayer.",
       "submit": "S'inscrire",
       "submitting": "Inscription…",
-      "alreadyRegistered": "Déjà inscrit ?",
+      "alreadyRegistered": "Déjà inscrit ?",
       "signIn": "Se connecter",
       "successTitle": "Inscription réussie",
       "successBody": "Un email de confirmation vous a été envoyé. Cliquez sur le lien pour activer votre compte.",
@@ -436,7 +448,7 @@
     "forgotPassword": {
       "title": "Mot de passe oublié",
       "subtitle": "Indiquez votre email pour recevoir un lien de réinitialisation.",
-      "emailRequired": "Veuillez entrer votre email !",
+      "emailRequired": "Veuillez entrer votre email !",
       "emailInvalid": "Email invalide.",
       "submit": "Envoyer le lien",
       "submitting": "Envoi…",
@@ -448,14 +460,14 @@
       "title": "Réinitialiser le mot de passe",
       "newPassword": "Nouveau mot de passe",
       "confirmPassword": "Confirmer le mot de passe",
-      "newPasswordRequired": "Veuillez entrer un nouveau mot de passe !",
-      "confirmPasswordRequired": "Veuillez confirmer votre mot de passe !",
-      "mismatch": "Les mots de passe ne correspondent pas !",
+      "newPasswordRequired": "Veuillez entrer un nouveau mot de passe !",
+      "confirmPasswordRequired": "Veuillez confirmer votre mot de passe !",
+      "mismatch": "Les mots de passe ne correspondent pas !",
       "submit": "Réinitialiser le mot de passe",
       "submitting": "Réinitialisation…",
       "missingToken": "Token de réinitialisation manquant",
       "mismatchNotification": "Les mots de passe ne correspondent pas.",
-      "success": "Mot de passe réinitialisé avec succès !",
+      "success": "Mot de passe réinitialisé avec succès !",
       "error": "Erreur lors de la réinitialisation. Veuillez réessayer."
     },
     "confirmEmail": {
@@ -505,7 +517,7 @@
     "send": "Envoyer",
     "cancel": "Annuler",
     "emailHintSent": "Un email de confirmation a été envoyé à la nouvelle adresse. Le changement prendra effet une fois le lien cliqué.",
-    "emailHintDefault": "Un email de confirmation sera envoyé à la nouvelle adresse ; le changement ne prend effet qu'après validation du lien.",
+    "emailHintDefault": "Un email de confirmation sera envoyé à la nouvelle adresse ; le changement ne prend effet qu'après validation du lien.",
     "passwordLabel": "Mot de passe",
     "changePassword": "Changer le mot de passe",
     "passwordHintSent": "Un email vous a été envoyé avec un lien pour définir un nouveau mot de passe.",
@@ -527,10 +539,10 @@
     "dangerZone": "Zone dangereuse",
     "dangerDescription": "Supprime définitivement votre compte, vos commentaires, votre accès aux contenus premium et résilie votre abonnement en cours le cas échéant. Cette action est irréversible.",
     "deleteAccount": "Supprimer mon compte",
-    "deleteConfirmText": "Es-tu sûr(e) ? Ton compte et toutes les données associées seront supprimés définitivement et ne pourront pas être récupérés.",
+    "deleteConfirmText": "Es-tu sûr(e) ? Ton compte et toutes les données associées seront supprimés définitivement et ne pourront pas être récupérés.",
     "confirmDelete": "Confirmer la suppression définitive",
     "pseudoChecking": "Vérification…",
-    "pseudoAvailable": "Disponible !",
+    "pseudoAvailable": "Disponible !",
     "pseudoTaken": "Ce pseudo est déjà pris.",
     "waitPseudoCheck": "Attends la fin de la vérification du pseudo.",
     "validation": {
@@ -563,7 +575,7 @@
     },
     "contact": {
       "title": "Contact",
-      "description": "Un problème technique, une question sur l'univers Seranya, ou une idée à partager ? Contactez-nous."
+      "description": "Un problème technique, une question sur l'univers Seranya, ou une idée à partager ? Contactez-nous."
     },
     "confidentialite": {
       "title": "Politique de Confidentialité",
@@ -583,7 +595,7 @@
     },
     "eveil": {
       "title": "Éveil — Les bienfaits du yoga",
-      "description": "Pourquoi pratiquer le yoga ? Découvrez tous les bienfaits du yoga pour le corps et l'esprit : souplesse, force, respiration, gestion du stress et sérénité intérieure."
+      "description": "Pourquoi pratiquer le yoga ? Découvrez tous les bienfaits du yoga pour le corps et l'esprit : souplesse, force, respiration, gestion du stress et sérénité intérieure."
     },
     "posts": {
       "title": "Articles",
@@ -654,7 +666,7 @@
       "description": "Cette classe n'existe pas ou a été supprimée."
     },
     "fallback": {
-      "post": "Découvrez « {title} » sur Seranya.",
+      "post": "Découvrez « {title} » sur Seranya.",
       "entity": "Découvrez {title} dans l'univers Seranya."
     }
   },

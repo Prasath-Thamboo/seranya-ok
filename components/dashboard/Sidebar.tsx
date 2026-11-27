@@ -164,10 +164,11 @@ export default function Sidebar() {
         >
           <div className="flex items-center justify-between px-4 py-3 border-b border-line">
             <Image
-              src="/logos/seranyaicon.png"
-              alt="Seranya Logo"
-              width={100}
+              src="/logos/brand/seranya-logo-horizontal.svg"
+              alt="Seranya"
+              width={126}
               height={32}
+              unoptimized
               onClick={() => {
                 handleLogoClick();
                 setMobileMenuOpen(false);
@@ -277,10 +278,11 @@ export default function Sidebar() {
         onClick={handleLogoClick}
       >
         <Image
-          src="/logos/seranyaicon.png"
-          alt="Seranya Logo"
-          width={collapsed ? 32 : 140}
-          height={45}
+          src={collapsed ? "/logos/brand/seranya-icon-sage.svg" : "/logos/brand/seranya-logo-horizontal.svg"}
+          alt="Seranya"
+          width={collapsed ? 36 : 150}
+          height={collapsed ? 36 : 38}
+          unoptimized
           className="mx-auto transition-all duration-300"
         />
       </div>

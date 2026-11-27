@@ -3,6 +3,7 @@
 import { Form, Input } from "antd";
 import { useSearchParams } from "next/navigation";
 import Image from "next/image";
+import Wordmark from "@/components/ui/Wordmark";
 import axios from "axios";
 import { useState, useEffect, Suspense } from "react";
 import { useTranslations } from "next-intl";
@@ -89,17 +90,11 @@ export default function ResetPasswordPage() {
       <div className="flex h-auto w-full items-center justify-center lg:h-screen lg:w-1/3">
         <div className="w-full max-w-md p-8">
           <div className="mb-6">
-            <Link href="/">
-              <Image
-                src="/logos/seranyaicon.png"
-                alt="Seranya"
-                width={172}
-                height={62}
-                className="mx-auto cursor-pointer transition-opacity hover:opacity-80"
-              />
+            <Link href="/" className="block">
+              <Wordmark className="mx-auto flex w-fit transition-opacity hover:opacity-80" />
             </Link>
           </div>
-          <h1 className="mb-8 text-center font-serif text-3xl font-medium text-ink">
+          <h1 className="mb-8 text-center font-serif text-3xl md:text-4xl font-light tracking-[-0.015em] text-ink">
             {t("resetPassword.title")}
           </h1>
 
